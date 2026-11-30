@@ -122,6 +122,49 @@ Other decisions worth knowing:
   light surface; `values-night/themes.xml` deliberately mirrors the light theme
   so night mode cannot produce an unverified palette.
 
+## Release signing
+
+The release variant is signed with a project keystore. Both the keystore and
+its passwords are **gitignored** — they are not in this repository and must not
+be committed.
+
+| Item | Value |
+|---|---|
+| Keystore | `keystore/aedfinder-release.jks` (PKCS12, 10,000-day validity) |
+| `keystore.properties` | `storeFile`, `storePassword`, `keyAlias`, `keyPassword` (gitignored) |
+| Key alias | `aedfinder` |
+| Certificate | `CN=AEDFinder, OU=Mobile Client, O=Universiti Utara Malaysia, L=Sintok, ST=Kedah, C=MY` |
+| Key | RSA 2048, SHA384withRSA |
+| Certificate SHA-256 | `0ab5af6dd661d1cc672fb0c6cd159d19136cdce1e143b35dbc0d8f6bd5e2b0fe` |
+| Signature scheme | APK Signature Scheme **v2** |
+
+Build and verify:
+
+```powershell
+.\gradlew.bat :app:assembleRelease --offline
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs `
+  app\build\outputs\apk\release\app-release.apk
+```
+
+**Back the keystore up** together with `keystore.properties` (the password is
+also recorded in the group's credential store). Losing them means no future
+update can be published under the same application identity.
+
+Two deliberate compromises, both caused by this machine having no network:
+
+1. **The release APK is not R8-shrunk.** `optimization.enable = false` in
+   `app/build.gradle.kts`, because `com.android.tools:r8` is not in the offline
+   Gradle cache. Re-enable it on a networked machine before publishing.
+2. **`lintVitalRelease` is skipped** (`lint.checkReleaseBuilds = false`), for
+   the same reason: `com.android.tools.lint:lint-gradle` is not cached. Lint is
+   a quality gate, not a build step — run it before release.
+
+One behavioural difference to remember: the release build obeys
+`src/main/res/xml/network_security_config.xml`, i.e. **TLS only**. Point it at
+an `https://` host (the Cloudflare tunnel, the named tunnel). The cleartext
+exemptions for `10.0.2.2`, `127.0.0.1` and the Tailscale address exist only in
+the debug variant.
+
 ## Verification performed
 
 | Check | Result |
@@ -132,7 +175,8 @@ Other decisions worth knowing:
 | Server-side proof | New `EMERGENCY_ALERT` rows with the app's coordinates, `accuracy_m = NULL` for zone reports, `nearest_aed_id` resolved |
 | Deployed server via Cloudflare tunnel | SOS posted from the app returned `ALT-2026-0007`, a row that exists only on the deployed database — so the client is not limited to the local dev server |
 | Sign-in against the deployed API | App signed in as the seeded public user (`public@aedfinder.local`); token stored, session shown on Home |
-| **Hospital dispatch loop** | Staff dispatched `UNIT-01` to `ALT-2026-0008` in the portal; the app changed from `PENDING` to `ACTIVE` and showed `Ambulance: UNIT-01` within one 5 s poll, unprompted |
+| Hospital dispatch loop | Staff dispatched `UNIT-01` to `ALT-2026-0008` in the portal; the app changed from `PENDING` to `ACTIVE` and showed `Ambulance: UNIT-01` within one 5 s poll, unprompted |
+| Signed release APK | `assembleRelease --offline` → 5.6 MB APK, `apksigner verify` passes on APK Signature Scheme v2 with the certificate above |
 | Screens | `docs/screenshots/01-home.png` … `09-no-dispatch.png` |
 
 The alerts created during verification (ids 9–13 on the dev database) are real
