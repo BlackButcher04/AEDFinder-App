@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            style="@style/Text.Headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/result_title"
+            android:textSize="@dimen/header_text" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="16dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.AedFinder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/result_ref_label" />
+
+                <TextView
+                    android:id="@+id/resultRef"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_small"
+                    android:textColor="@color/brand_navy"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="ALT-2026-0007" />
+
+                <TextView
+                    android:id="@+id/resultStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap"
+                    android:textColor="@color/text_strong"
+                    android:textSize="15sp"
+                    tools:text="Status: PENDING" />
+
+                <TextView
+                    android:id="@+id/resultIncident"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_small"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="Reported as: CARDIAC_ARREST" />
+
+                <TextView
+                    android:id="@+id/resultDispatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="Ambulance: UNIT-01" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="16dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.AedFinder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/result_aed_label" />
+
+                <TextView
+                    android:id="@+id/resultAed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_small"
+                    android:textColor="@color/text_strong"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Main Library" />
+
+                <TextView
+                    android:id="@+id/resultAedFloor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="Ground floor · Main entrance" />
+
+                <TextView
+                    android:id="@+id/resultAedDistance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_small"
+                    android:textColor="@color/success"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="0.39 km away" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/resultPollNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            tools:text="@string/result_polling" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="20dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/resultCall"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/result_call"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/emergency_red"
+            app:cornerRadius="@dimen/radius_mobile" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/resultNearby"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/gap"
+            android:text="@string/result_nearby"
+            android:textColor="@color/action_blue"
+            app:strokeColor="@color/action_blue" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/resultRefresh"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:text="@string/result_refresh"
+            android:textColor="@color/action_blue" />
+    </LinearLayout>
+</ScrollView>

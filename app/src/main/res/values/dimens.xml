@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BUILD_PLAN Appendix A: 44dp minimum hit area. -->
+    <dimen name="touch_min">44dp</dimen>
+    <dimen name="radius_card">12dp</dimen>
+    <dimen name="radius_mobile">24dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="gap_small">6dp</dimen>
+    <dimen name="sos_height">132dp</dimen>
+    <dimen name="header_text">22sp</dimen>
+</resources>
