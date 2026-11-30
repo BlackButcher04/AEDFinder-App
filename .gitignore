@@ -19,3 +19,6 @@ local.properties
 /keystore/
 *.jks
 *.keystore
+
+# Built APKs handed out for sideloading (attach to the submission instead)
+/dist/
