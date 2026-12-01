@@ -57,6 +57,7 @@
     <string name="emg_confirm_send">Send alert</string>
     <string name="emg_sending">Sending…</string>
     <string name="emg_accuracy_low">GPS accuracy is ±%1$d m, worse than the 100 m limit. Move outdoors, or pick a zone.</string>
+    <string name="emg_failed">Could not reach the hospital. Call 999.</string>
 
     <!-- Alert sent -->
     <string name="sent_title">Emergency alert sent</string>
@@ -123,6 +124,64 @@
     <string name="server_hint">Base URL, e.g. http://10.0.2.2:8080</string>
     <string name="server_save">Save</string>
     <string name="server_reset">Reset to default</string>
+
+    <!-- Welcome / auth (M-01, M-02, M-03) -->
+    <string name="welcome_tagline">Find AED. Save Lives.</string>
+    <string name="welcome_chip_available">%1$d available</string>
+    <string name="welcome_chip_radius">within 400 m</string>
+    <string name="welcome_chip_campus">UUM campus</string>
+    <string name="welcome_primary">Get started</string>
+    <string name="welcome_secondary">Browse AEDs without an account</string>
+    <string name="welcome_footnote">Prototype only · no real emergency call is placed.</string>
+    <string name="login_overline">ACCOUNT</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_body">Log in to send emergency alerts and follow their response.</string>
+    <string name="login_forgot">Forgot password?</string>
+    <string name="login_or">or</string>
+    <string name="login_secondary">Create an account</string>
+    <string name="register_overline">STEP 1 OF 2</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_body">These details go to the hospital only when you send an alert.</string>
+    <string name="register_emergency_contact">Emergency contact</string>
+    <string name="register_action">Create account</string>
+    <string name="register_footnote">Blood type and medical notes arrive with the profile API; the server does not accept them at registration yet.</string>
+    <string name="auth_error">Sign-in failed: %1$s</string>
+
+    <!-- AED detail (M-06) -->
+    <string name="detail_overline">AED-%1$s</string>
+    <string name="detail_away">%1$s away</string>
+    <string name="detail_here">at this location</string>
+    <string name="detail_building">Building</string>
+    <string name="detail_floor">Floor</string>
+    <string name="detail_coordinates">Coordinates</string>
+    <string name="detail_how_title">How to find it</string>
+    <string name="detail_how_body">Head to %1$s and look for the cabinet on %2$s.</string>
+    <string name="detail_open_maps">Open in Maps</string>
+
+    <!-- CPR guide (M-14) -->
+    <string name="cpr_overline">GUIDANCE</string>
+    <string name="cpr_title">CPR &amp; AED guide</string>
+    <string name="cpr_intro_title">Call 999 first</string>
+    <string name="cpr_intro_body">Follow the operator\'s instructions. This guide does not replace certified training.</string>
+    <string name="cpr_step1_title">Check &amp; call</string>
+    <string name="cpr_step1_body">Make sure the area is safe. Check responsiveness and normal breathing. Call 999 and ask someone to bring the AED.</string>
+    <string name="cpr_step2_title">Start chest compressions</string>
+    <string name="cpr_step2_body">If unresponsive and not breathing normally, push hard and fast in the centre of the chest, 100–120 per minute, 5–6 cm deep.</string>
+    <string name="cpr_step3_title">Use the AED</string>
+    <string name="cpr_step3_body">Turn it on and follow the voice prompts. Bare and dry the chest, attach pads as illustrated, and do not touch the person during analysis or shock.</string>
+    <string name="cpr_step4_title">Keep going</string>
+    <string name="cpr_step4_body">Resume CPR immediately when prompted. Continue until responders take over or the person shows signs of life.</string>
+    <string name="cpr_footnote">Content mirrors the prototype\'s CPR guidance; clinical wording is unchanged.</string>
+
+    <!-- Location-off banner and queued state (M-15a, M-15b) -->
+    <string name="loc_off_title">Location services are off</string>
+    <string name="loc_off_body">Turn on GPS for distance sorting, or pick a zone manually. Cached AEDs are still shown.</string>
+    <string name="loc_off_enable">Enable location</string>
+    <string name="loc_off_zone">Pick a zone</string>
+    <string name="queued_title">No connection</string>
+    <string name="queued_body">We keep retrying and hold the alert on this device until it is accepted.</string>
+    <string name="queued_note">Do not close the app. If the alert cannot be sent, call 999 directly.</string>
+    <string name="queued_retry">Retry now</string>
 
     <!-- Default API origin: emulator alias for the host loopback. -->
     <string name="default_base_url" translatable="false">http://10.0.2.2:8080</string>

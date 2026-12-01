@@ -1,11 +1,11 @@
 package my.uum.aedfinder;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +18,7 @@ import my.uum.aedfinder.model.AppConfig;
 import my.uum.aedfinder.net.ApiException;
 import my.uum.aedfinder.prefs.Session;
 import my.uum.aedfinder.ui.Badges;
+import my.uum.aedfinder.ui.Details;
 
 import java.util.List;
 import java.util.Locale;
@@ -43,6 +44,7 @@ public final class HomeFragment extends Fragment {
     private TextView aedFloor;
     private TextView empty;
     private MaterialCardView aedCard;
+    private Aed nearest;
 
     @Nullable
     @Override
@@ -75,7 +77,15 @@ public final class HomeFragment extends Fragment {
         view.findViewById(R.id.homeSeeAll).setOnClickListener(v -> openTab(R.id.tab_find_aed));
 
         view.findViewById(R.id.homeGuideRow).setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.phase2_note, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(requireContext(), CprGuideActivity.class)));
+
+        aedCard.setOnClickListener(v -> {
+            if (nearest != null) {
+                startActivity(Details.intent(requireContext(), nearest));
+            } else {
+                openTab(R.id.tab_find_aed);
+            }
+        });
 
         bindIdentity();
         loadNearest();
@@ -164,6 +174,8 @@ public final class HomeFragment extends Fragment {
     }
 
     private void bindNearest(@Nullable Aed aed) {
+        nearest = aed;
+
         if (aed == null) {
             aedCard.setVisibility(View.GONE);
             empty.setVisibility(View.VISIBLE);

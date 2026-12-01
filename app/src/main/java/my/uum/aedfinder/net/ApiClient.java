@@ -83,6 +83,16 @@ public final class ApiClient {
     }
 
     public JSONObject register(String fullName, String email, String phone, String password) throws ApiException {
+        return register(fullName, email, phone, password, null);
+    }
+
+    public JSONObject register(
+            String fullName,
+            String email,
+            String phone,
+            String password,
+            String emergencyContact
+    ) throws ApiException {
         JSONObject body = new JSONObject();
 
         try {
@@ -91,6 +101,10 @@ public final class ApiClient {
             body.put("phone_number", phone);
             body.put("password", password);
             body.put("device_label", "android");
+
+            if (emergencyContact != null && !emergencyContact.trim().isEmpty()) {
+                body.put("emergency_contact", emergencyContact.trim());
+            }
         } catch (JSONException e) {
             throw new ApiException("BAD_REQUEST", "Could not build the registration request.", ApiException.BAD_RESPONSE);
         }

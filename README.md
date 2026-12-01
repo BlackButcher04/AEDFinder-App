@@ -16,14 +16,19 @@ The UI follows the Figma file *AEDFinder Mobile — UX/UI v1*
 (`BdyMEgpaR1xfdNhfYXtl9i`): a five-tab shell ("02 · Screens") and the token
 set on "00 · Foundations".
 
-| Tab / screen | Class | State |
+| Screen | Class | State |
 |---|---|---|
+| Welcome | `OnboardingActivity` | Built — entry point, real "N available" count, skips itself for returning users |
+| Log in | `LoginActivity` | Built — `POST /api/auth/login`, token stored |
+| Register | `RegisterActivity` | Built — `POST /api/auth/register` (emergency contact included, blood type not accepted by the API yet) |
 | Home | `HomeFragment` | Built — greeting, SOS block, search entry, nearest AED card, guide row |
-| Find AED | `FindAedFragment` | Built — search, filters, AED cards; the design's map is a stated placeholder |
-| Emergency | `EmergencyFragment` | Built — type, GPS fix or manual zone, reporter, notes, confirm dialog, bounded retry |
+| Find AED | `FindAedFragment` | Built — search, filters, AED cards, location-off banner (M-15a) |
+| Emergency | `EmergencyFragment` | Built — type, GPS or zone, reporter, notes, confirm dialog, bounded retry, queued state (M-15b) |
+| AED detail | `AedDetailActivity` | Built — status, details, how to find it, Maps and 999 |
+| CPR & AED guide | `CprGuideActivity` | Built — static guidance from the design |
+| Emergency alert sent | `AlertSentActivity` | Built — reference, nearest AED, progress, no-AED state (M-15c) |
 | Alerts | `AlertsFragment` | Placeholder — needs a server route that lists a reporter's alerts |
-| Profile | `ProfileFragment` | Placeholder body; carries the working sign-in and server-address utilities |
-| Emergency alert sent | `AlertSentActivity` | Built — reference, nearest AED, response progress, CALL 999 |
+| Profile | `ProfileFragment` | Placeholder body; sign-in and the server address live here |
 
 `MainActivity` hosts the tabs with a `BottomNavigationView` styled from the
 design (84dp bar, 26dp top radius, 11sp labels, 22dp icons).
@@ -201,9 +206,10 @@ the debug variant.
 | Server-side proof | New `EMERGENCY_ALERT` rows with the app's coordinates, `accuracy_m = NULL` for zone reports, `nearest_aed_id` resolved |
 | Deployed server via Cloudflare tunnel | SOS posted from the app returned `ALT-2026-0007`, a row that exists only on the deployed database — so the client is not limited to the local dev server |
 | Sign-in against the deployed API | App signed in as the seeded public user (`public@aedfinder.local`); token stored, session shown on Home |
+| Sign-in against the local API | Welcome → Log in → Home showed "Hi, Nurul" with initials, proving the token reached the session |
 | Hospital dispatch loop | Staff dispatched `UNIT-01` to `ALT-2026-0008` in the portal; the app changed from `PENDING` to `ACTIVE` and showed `Ambulance: UNIT-01` within one 5 s poll, unprompted |
 | Signed release APK | `assembleRelease --offline` → 5.6 MB APK, `apksigner verify` passes on APK Signature Scheme v2 with the certificate above |
-| Screens | `docs/screenshots/01-home.png` … `09-no-dispatch.png` |
+| Screens | `docs/screenshots/v2/`: welcome, login, register, home, find-aed, find-aed-no-location, emergency, aed-detail, cpr-guide, alert-sent, profile |
 
 The alerts created during verification (ids 9–13 on the dev database) are real
 rows in the demo dataset. Delete them if the seeded board must stay at 1

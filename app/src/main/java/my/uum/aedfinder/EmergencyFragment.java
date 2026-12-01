@@ -116,6 +116,13 @@ public final class EmergencyFragment extends Fragment implements FixProvider.Lis
         view.findViewById(R.id.emgZoneButton).setOnClickListener(v -> chooseZone());
         trigger.setOnClickListener(v -> confirmAndSend());
 
+        view.findViewById(R.id.emgQueuedRetry).setOnClickListener(v -> {
+            attempt = 0;
+            view.findViewById(R.id.emgQueued).setVisibility(View.GONE);
+            send();
+        });
+        view.findViewById(R.id.emgQueuedCall).setOnClickListener(v -> dialEmergency());
+
         bindType();
         bindReporter();
         bindLocation();
@@ -408,7 +415,20 @@ public final class EmergencyFragment extends Fragment implements FixProvider.Lis
         }
 
         setBusy(false);
-        showError(e.getMessage() == null ? getString(R.string.emg_no_fix) : e.getMessage());
+
+        // Out of retries on a network failure: show the queued state (M-15b)
+        // rather than a bare error, because the alert is still unsent and the
+        // next action is either retry or dial 999.
+        View queued = getView() == null ? null : getView().findViewById(R.id.emgQueued);
+
+        if (e.isNetworkFailure() && queued != null) {
+            error.setVisibility(View.GONE);
+            queued.setVisibility(View.VISIBLE);
+
+            return;
+        }
+
+        showError(e.getMessage() == null ? getString(R.string.emg_failed) : e.getMessage());
     }
 
     private void showError(String message) {
@@ -430,5 +450,15 @@ public final class EmergencyFragment extends Fragment implements FixProvider.Lis
 
     private static String text(EditText input) {
         return input.getText() == null ? "" : input.getText().toString().trim();
+    }
+
+    private void dialEmergency() {
+        String number = app.config().emergencyNumber;
+
+        if (number == null || number.trim().isEmpty()) {
+            number = "999";
+        }
+
+        startActivity(new Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + number)));
     }
 }

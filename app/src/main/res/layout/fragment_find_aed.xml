@@ -16,6 +16,57 @@
         android:layout_height="wrap_content"
         android:text="@string/find_title" />
 
+    <!-- Location-off banner (M-15a) -->
+    <LinearLayout
+        android:id="@+id/findBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_rounded16"
+        android:backgroundTint="@color/warning_tint"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/Text.BodyStrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/loc_off_title"
+            android:textColor="@color/warning_700" />
+
+        <TextView
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/loc_off_body"
+            android:textColor="@color/ink_600" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/findBannerEnable"
+                style="@style/Widget.AedFinder.Button.Outline"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_min"
+                android:text="@string/loc_off_enable" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/findBannerZone"
+                style="@style/Widget.AedFinder.Button.Outline"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/touch_min"
+                android:layout_marginStart="@dimen/space_8"
+                android:text="@string/loc_off_zone" />
+        </LinearLayout>
+    </LinearLayout>
+
     <!-- Search field -->
     <LinearLayout
         android:layout_width="match_parent"

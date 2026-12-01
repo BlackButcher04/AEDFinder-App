@@ -22,6 +22,7 @@ import my.uum.aedfinder.model.Aed;
 import my.uum.aedfinder.model.AppConfig;
 import my.uum.aedfinder.net.ApiException;
 import my.uum.aedfinder.ui.AedAdapter;
+import my.uum.aedfinder.ui.Details;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +42,7 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
 
     private static final long FIX_TIMEOUT_MS = 4000L;
     private static final long SEARCH_DEBOUNCE_MS = 300L;
+    private static final int REQ_LOCATION = 61;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -106,6 +108,13 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
 
         adapter = new AedAdapter(requireContext(), new ArrayList<>());
         list.setAdapter(adapter);
+        list.setOnItemClickListener((parent, row, position, id) -> {
+            Aed chosen = adapter.getItem(position);
+
+            if (chosen != null) {
+                startActivity(Details.intent(requireContext(), chosen));
+            }
+        });
 
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
@@ -148,11 +157,48 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
 
         bindChips();
 
+        View banner = view.findViewById(R.id.findBanner);
+        findViewById(view, R.id.findBannerEnable).setOnClickListener(v -> {
+            if (FixProvider.hasPermission(requireContext())) {
+                fixes.fetch(this, FIX_TIMEOUT_MS);
+            } else {
+                fixes.requestPermission(REQ_LOCATION);
+            }
+        });
+        findViewById(view, R.id.findBannerZone).setOnClickListener(v -> {
+            if (requireActivity() instanceof MainActivity) {
+                ((MainActivity) requireActivity()).selectTab(R.id.tab_emergency);
+            }
+        });
+
         if (FixProvider.hasPermission(requireContext())) {
             fixes.fetch(this, FIX_TIMEOUT_MS);
+        } else {
+            banner.setVisibility(View.VISIBLE);
         }
 
         load();
+    }
+
+    private static View findViewById(View root, int id) {
+        return root.findViewById(id);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == REQ_LOCATION) {
+            if (grantResults.length > 0
+                    && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                fixes.fetch(this, FIX_TIMEOUT_MS);
+            }
+
+            if (getView() != null) {
+                getView().findViewById(R.id.findBanner).setVisibility(
+                        FixProvider.hasPermission(requireContext()) ? View.GONE : View.VISIBLE);
+            }
+        }
     }
 
     @Override
@@ -171,12 +217,20 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
     public void onFix(Location location, boolean fresh) {
         centreLat = location.getLatitude();
         centreLng = location.getLongitude();
+
+        if (getView() != null) {
+            getView().findViewById(R.id.findBanner).setVisibility(View.GONE);
+        }
+
         load();
     }
 
     @Override
     public void onFailure(String reason) {
-        // Defaults (campus centre) are already loaded; nothing to do.
+        // No fix: say so (M-15a) and keep showing the default-centre list.
+        if (getView() != null) {
+            getView().findViewById(R.id.findBanner).setVisibility(View.VISIBLE);
+        }
     }
 
     // ------------------------------------------------------------------ load
