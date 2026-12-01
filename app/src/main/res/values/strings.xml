@@ -201,6 +201,11 @@
     <string name="loc_rationale_allow">Allow location</string>
     <string name="loc_rationale_later">Not now</string>
 
+    <!-- Permission denied for good -->
+    <string name="perm_blocked_title">Location permission is turned off</string>
+    <string name="perm_blocked_body">Android will not ask again. Turn location on for AEDFinder in Settings, or pick a campus zone instead — the app still works without GPS.</string>
+    <string name="perm_open_settings">Open settings</string>
+
     <!-- Default API origin: emulator alias for the host loopback. -->
     <string name="default_base_url" translatable="false">http://10.0.2.2:8080</string>
 </resources>

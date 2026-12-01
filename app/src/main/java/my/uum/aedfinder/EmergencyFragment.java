@@ -206,7 +206,15 @@ public final class EmergencyFragment extends Fragment implements FixProvider.Lis
 
     private void startFix() {
         if (!FixProvider.hasPermission(requireContext())) {
-            fixes.requestPermission(REQ_LOCATION);
+            if (FixProvider.isBlocked(requireActivity())) {
+                FixProvider.showBlockedDialog(requireActivity());
+            } else {
+                fixes.requestChecked(REQ_LOCATION, () -> {
+                    if (FixProvider.isBlocked(requireActivity())) {
+                        FixProvider.showBlockedDialog(requireActivity());
+                    }
+                });
+            }
 
             return;
         }

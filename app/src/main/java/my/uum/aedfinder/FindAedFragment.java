@@ -165,13 +165,23 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
                 return;
             }
 
+            if (FixProvider.isBlocked(requireActivity())) {
+                FixProvider.showBlockedDialog(requireActivity());
+
+                return;
+            }
+
             // The first-launch rationale is one-shot; this is the durable way
             // back to it for anyone who chose "Not now" (or reinstalled).
             new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                     .setTitle(R.string.loc_rationale_title)
                     .setMessage(R.string.loc_rationale_body)
                     .setPositiveButton(R.string.loc_rationale_allow, (dialog, which) ->
-                            fixes.requestPermission(REQ_LOCATION))
+                            fixes.requestChecked(REQ_LOCATION, () -> {
+                                if (FixProvider.isBlocked(requireActivity())) {
+                                    FixProvider.showBlockedDialog(requireActivity());
+                                }
+                            }))
                     .setNegativeButton(R.string.loc_rationale_later, null)
                     .show();
         });
@@ -199,8 +209,10 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
         if (requestCode == REQ_LOCATION) {
-            if (grantResults.length > 0
-                    && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+
+            if (granted) {
                 fixes.fetch(this, FIX_TIMEOUT_MS);
             }
 

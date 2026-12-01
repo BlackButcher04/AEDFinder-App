@@ -219,6 +219,13 @@ what they are accepting without a connection.
   "Allow location" and "Not now". Declining leaves the manual campus zone path
   intact. The Find AED banner's **Enable location** shows the same rationale
   again, so a first-launch dismissal is not a dead end.
+- **Denied twice:** Android silently stops showing the prompt, and it may
+  return without invoking `onRequestPermissionsResult`. The banner therefore
+  counts denials itself and, after the second, explains that only Settings can
+  grant it and offers **Open settings**. Without that the button looks broken
+  while doing nothing. `shouldShowRequestPermissionRationale` is not used for
+  this: on Android 11+ it can still return `true` after the platform has
+  suppressed the dialog.
 
 Two things to know when testing this on a device that already ran the app:
 

@@ -3,17 +3,23 @@ package my.uum.aedfinder.location;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.util.Log;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
+import my.uum.aedfinder.R;
 
 import java.util.List;
 
@@ -51,6 +57,10 @@ public final class FixProvider {
 
     private static final String TAG = "FixProvider";
 
+    private static final String PERMISSION_PREFS = "aedfinder_location";
+    private static final String KEY_REQUESTED = "permission_requested";
+    private static final String KEY_DENIALS = "denials";
+
     private final Activity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -77,6 +87,13 @@ public final class FixProvider {
      * silently ignores a fine-location request made alone.
      */
     public void requestPermission(int requestCode) {
+        // Records that the prompt has actually been shown at least once, which
+        // is what makes isBlocked() trustworthy later.
+        activity.getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_REQUESTED, true)
+                .apply();
+
         ActivityCompat.requestPermissions(
                 activity,
                 new String[]{
@@ -246,5 +263,85 @@ public final class FixProvider {
 
         List<String> providers = manager.getProviders(true);
         return providers != null && !providers.isEmpty();
+    }
+
+    // --------------------------------------------------------- denied for good
+
+    /**
+     * True when Android has stopped offering the prompt.
+     *
+     * <p>Counting denials is used rather than
+     * {@code shouldShowRequestPermissionRationale}, because on Android 11+ that
+     * method keeps returning {@code true} after the system has already
+     * suppressed the dialog — which made the button look broken while doing
+     * nothing. Two denials is the documented point where the platform stops
+     * asking.
+     */
+    public static boolean isBlocked(Activity activity) {
+        if (hasPermission(activity)) {
+            return false;
+        }
+
+        android.content.SharedPreferences prefs = activity
+                .getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE);
+
+        return prefs.getBoolean(KEY_REQUESTED, false) && prefs.getInt(KEY_DENIALS, 0) >= 2;
+    }
+
+    /**
+     * Requests the permission, then checks what actually happened.
+     *
+     * <p>When Android has already stopped offering the prompt it may return
+     * without invoking {@code onRequestPermissionsResult} at all, so relying on
+     * the callback leaves a button that appears to do nothing. The check runs
+     * shortly after, records the denial, and hands control back to the caller.
+     */
+    public void requestChecked(final int requestCode, final Runnable onStillDenied) {
+        requestPermission(requestCode);
+
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (hasPermission(activity)) {
+                    return;
+                }
+
+                recordDenial(activity);
+
+                if (onStillDenied != null) {
+                    onStillDenied.run();
+                }
+            }
+        }, 1500L);
+    }
+
+    /** Called by a screen when the user declined the system prompt. */
+    public static void recordDenial(Activity activity) {
+        android.content.SharedPreferences prefs = activity
+                .getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE);
+
+        prefs.edit().putInt(KEY_DENIALS, prefs.getInt(KEY_DENIALS, 0) + 1).apply();
+    }
+
+    /**
+     * Explains that only the system settings can grant the permission now.
+     * A button that silently does nothing is worse than one that says why.
+     */
+    public static void showBlockedDialog(final Activity activity) {
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.perm_blocked_title)
+                .setMessage(R.string.perm_blocked_body)
+                .setPositiveButton(R.string.perm_open_settings, (dialog, which) -> openSettings(activity))
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    public static void openSettings(Activity activity) {
+        Intent intent = new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", activity.getPackageName(), null)
+        );
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        activity.startActivity(intent);
     }
 }
