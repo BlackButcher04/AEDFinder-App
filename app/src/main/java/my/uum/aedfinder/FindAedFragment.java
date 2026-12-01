@@ -161,9 +161,19 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
         findViewById(view, R.id.findBannerEnable).setOnClickListener(v -> {
             if (FixProvider.hasPermission(requireContext())) {
                 fixes.fetch(this, FIX_TIMEOUT_MS);
-            } else {
-                fixes.requestPermission(REQ_LOCATION);
+
+                return;
             }
+
+            // The first-launch rationale is one-shot; this is the durable way
+            // back to it for anyone who chose "Not now" (or reinstalled).
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.loc_rationale_title)
+                    .setMessage(R.string.loc_rationale_body)
+                    .setPositiveButton(R.string.loc_rationale_allow, (dialog, which) ->
+                            fixes.requestPermission(REQ_LOCATION))
+                    .setNegativeButton(R.string.loc_rationale_later, null)
+                    .show();
         });
         findViewById(view, R.id.findBannerZone).setOnClickListener(v -> {
             if (requireActivity() instanceof MainActivity) {

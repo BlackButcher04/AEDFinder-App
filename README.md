@@ -217,13 +217,26 @@ what they are accepting without a connection.
 - **Location rationale first:** on first launch the Welcome screen explains
   why location is needed *before* the system prompt appears, with
   "Allow location" and "Not now". Declining leaves the manual campus zone path
-  intact.
+  intact. The Find AED banner's **Enable location** shows the same rationale
+  again, so a first-launch dismissal is not a dead end.
+
+Two things to know when testing this on a device that already ran the app:
+
+- **The rationale is first-launch only** (`aedfinder_onboarding` →
+  `location_asked`). A reinstall *over* the app keeps preferences, so the
+  dialog will not reappear; uninstall first, or `adb shell pm clear`.
+- **Android will not re-show the system prompt** once the permission is
+  decided. Reset it with
+  `adb shell pm revoke my.uum.aedfinder android.permission.ACCESS_FINE_LOCATION`
+  (and `ACCESS_COARSE_LOCATION`), or Settings → Apps → AEDFinder → Permissions.
 
 **Two things to finish before this is publishable.**
 
-1. **`[OPERATOR NAME]` and `[SUPPORT EMAIL]` are still placeholders** in the
-   policy text. They appear in the app now, so they must be filled in the
-   server repo's document and the asset recopied.
+1. **One placeholder remains: `[ADDRESS]`** in the operator contact block and
+   Appendix A. Everything else is filled: the operator is **OS Group 06** and
+   the contact address is **group06os@uum.com**. The postal address is a legal
+   identity detail, so it is left for the group to complete in the server
+   repository's document.
 2. **Consent is not recorded server-side.** The policy itself flags this:
    *"the database has no table storing who accepted which version and when …
    Adding it is a schema and API change."* Until that lands, acceptance is

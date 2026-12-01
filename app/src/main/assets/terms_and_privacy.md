@@ -5,8 +5,8 @@
 | **App** | AEDFinder for Android |
 | **Version** | 1.0 |
 | **Effective date** | 1 December 2026 |
-| **Operated by** | [OPERATOR NAME] |
-| **Contact** | [SUPPORT EMAIL] |
+| **Operated by** | OS Group 06 |
+| **Contact** | group06os@uum.com |
 
 > **AEDFinder is not an emergency service.** It does not call 999 for you, and it
 > does not send an ambulance. If someone is in danger, **call 999 first**, then
@@ -23,7 +23,7 @@
 
 ### 1. Acceptance and eligibility
 
-These Terms are an agreement between you and [OPERATOR NAME] ("we", "us", "our").
+These Terms are an agreement between you and OS Group 06 ("we", "us", "our").
 They govern your use of the AEDFinder Android application and the service behind
 it (the "Service"), including the AED (automated external defibrillator) locator
 and the alert loop that notifies a receiving hospital emergency department.
@@ -100,7 +100,7 @@ device so that you stay signed in. You are responsible for:
 
 - keeping your password confidential;
 - keeping your device locked and under your control;
-- telling us immediately at [SUPPORT EMAIL] if you believe your account or device
+- telling us immediately at group06os@uum.com if you believe your account or device
   has been accessed without your permission, so that we can revoke the token.
 
 We do not offer self-service password reset. If you lose access to your account,
@@ -174,7 +174,7 @@ Service, and for seeking emergency help by other means where appropriate.
 ### 9. Suspension and termination
 
 You may stop using the Service at any time by uninstalling the App. If you hold an
-account, you may ask us to close it at [SUPPORT EMAIL].
+account, you may ask us to close it at group06os@uum.com.
 
 We may suspend or close an account if it breaches these Terms, if it is used to
 send false alerts, or if keeping it open creates a security or legal risk. Where
@@ -219,8 +219,8 @@ court that has jurisdiction over you.
 
 Questions about these Terms, or notices under them, go to:
 
-- **Email:** [SUPPORT EMAIL]
-- **Entity:** [OPERATOR NAME], [ADDRESS]
+- **Email:** group06os@uum.com
+- **Entity:** OS Group 06, [ADDRESS]
 
 ---
 
@@ -228,7 +228,7 @@ Questions about these Terms, or notices under them, go to:
 
 ### 1. Who we are and what this policy covers
 
-[OPERATOR NAME] operates the AEDFinder Android App and the server behind it. For
+OS Group 06 operates the AEDFinder Android App and the server behind it. For
 the purposes of the Personal Data Protection Act 2010 (PDPA), we are the data user
 responsible for the personal data described here.
 
@@ -407,7 +407,7 @@ Under the PDPA you may ask us to:
   record itself is retained as explained in section 9;
 - **stop processing** data in a way that is likely to cause you damage or distress.
 
-To exercise any of these, email [SUPPORT EMAIL] from the address registered to your
+To exercise any of these, email group06os@uum.com from the address registered to your
 account, or tell us the mobile number you used. We may ask for proof of identity
 before acting, so that we do not disclose your data to someone else. We will
 respond within 21 days.
@@ -433,8 +433,8 @@ requires it we will ask for your consent again.
 
 For any question about this policy, or to exercise a right under section 10:
 
-- **Email:** [SUPPORT EMAIL]
-- **Entity:** [OPERATOR NAME], [ADDRESS]
+- **Email:** group06os@uum.com
+- **Entity:** OS Group 06, [ADDRESS]
 
 ---
 
@@ -447,12 +447,12 @@ publishing, then search the file for `[` to confirm none remain.
 
 | Placeholder | Replace with | Notes |
 |---|---|---|
-| `[OPERATOR NAME]` | The registered entity or the project team that operates the App | Must match the developer name on the Play Store listing |
-| `[SUPPORT EMAIL]` | A monitored support address | This is also the PDPA contact point. It must be read by someone |
+| `OS Group 06` | The registered entity or the project team that operates the App | Must match the developer name on the Play Store listing |
+| `group06os@uum.com` | A monitored support address | This is also the PDPA contact point. It must be read by someone |
 | `[ADDRESS]` | A postal address for the operator | Can be the institution's address |
 
-`[OPERATOR NAME]` and `[ADDRESS]` also appear together, as
-`[OPERATOR NAME], [ADDRESS]`, in Part 1 s.13 and Part 2 s.13. Both places must be
+`OS Group 06` and `[ADDRESS]` also appear together, as
+`OS Group 06, [ADDRESS]`, in Part 1 s.13 and Part 2 s.13. Both places must be
 updated.
 
 ### A2. Open items to settle with your reviewer
