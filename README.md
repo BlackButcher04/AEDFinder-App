@@ -27,7 +27,7 @@ set on "00 · Foundations".
 | AED detail | `AedDetailActivity` | Built — status, details, how to find it, Maps and 999 |
 | CPR & AED guide | `CprGuideActivity` | Built — static guidance from the design |
 | Emergency alert sent | `AlertSentActivity` | Built — reference, nearest AED, progress, no-AED state (M-15c) |
-| Alerts | `AlertsFragment` | Placeholder — needs a server route that lists a reporter's alerts |
+| Alerts | `AlertsFragment` | Built — the signed-in reporter's own alerts from `GET /api/alerts`, newest first; tapping a row opens the alert screen |
 | Profile | `ProfileFragment` | Placeholder body; sign-in and the server address live here |
 
 `MainActivity` hosts the tabs with a `BottomNavigationView` styled from the
@@ -135,8 +135,9 @@ These answer the four open questions in `ANDROID_HANDOFF.md` §6.
 4. **Map: a hand-rolled tile view, not an SDK.** `TileMapView` projects
    lat/lng with Web Mercator, fetches tiles from `map.tile_url`, caches a small
    LRU plus a short-lived disk cache, and draws pins for each AED and the user.
-   Deliberately static — no pan or pinch — because the design shows a fixed map
-   and an emergency screen is a poor place for gestures. Esri's attribution is
+   Deliberately simple gestures — drag to pan, pinch or double-tap to zoom in
+   whole levels, no rotation and no fling — because the design shows a fixed
+   map and an emergency screen is a poor place for fiddly gestures. Esri's attribution is
    rendered as the licence requires, and bulk pre-fetching is avoided: that is
    demo use, not a Play Store licence.
 
@@ -289,6 +290,23 @@ Darul Aman, Malaysia.
    `POST /api/profile/consent`), which also gives the portal an auditable
    record — consistent with the append-only `AUDIT_TRAIL` the rest of the
    system relies on.
+
+## Server endpoints this client uses
+
+| Endpoint | Auth | Used for |
+|---|---|---|
+| `GET /api/bootstrap` | public | Timeouts, 999 number, map centre, tile template + attribution |
+| `POST /api/auth/register`, `/login`, `/logout` | token for logout | Accounts |
+| `GET /api/aed/nearest`, `/api/aed/search` | public | Find AED, Home's nearest card |
+| `POST /api/alerts` | optional token | SOS; a token makes the report followable |
+| `GET /api/alerts` | **token required** | The Alerts tab — the reporter's own alerts only |
+| `GET /api/alerts/{id}` | **token required** | Live status and dispatch polling |
+
+`GET /api/alerts` was added for this client: it selects from
+`v_alert_board` where `reporter_user_id` matches the token's user, newest
+first, capped at 50. Ownership is enforced by the query, not by the caller, so
+it cannot leak another reporter's alert — and guest reports, which carry no
+reporter id, can never appear in it.
 
 ## Verification performed
 

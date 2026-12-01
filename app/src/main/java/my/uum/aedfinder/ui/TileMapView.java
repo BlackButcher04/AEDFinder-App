@@ -9,6 +9,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.AttributeSet;
 import android.util.LruCache;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -85,6 +88,12 @@ public final class TileMapView extends View {
     private boolean offline;
     private boolean anyTileDrawn;
 
+    private final ScaleGestureDetector scaleDetector;
+    private final GestureDetector tapDetector;
+    private float lastTouchX;
+    private float lastTouchY;
+    private boolean zoomStepTaken;
+
     public TileMapView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
 
@@ -101,6 +110,121 @@ public final class TileMapView extends View {
 
         userPaint.setColor(0xFF2563EB);
         userPaint.setStyle(Paint.Style.FILL);
+
+        scaleDetector = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            @Override
+            public boolean onScale(ScaleGestureDetector detector) {
+                // Tiles are a discrete grid, so zoom moves in whole levels and
+                // only once per pinch gesture.
+                if (zoomStepTaken) {
+                    return true;
+                }
+
+                if (detector.getScaleFactor() > 1.25f) {
+                    setZoom(zoom + 1);
+                    zoomStepTaken = true;
+                } else if (detector.getScaleFactor() < 0.8f) {
+                    setZoom(zoom - 1);
+                    zoomStepTaken = true;
+                }
+
+                return true;
+            }
+
+            @Override
+            public void onScaleEnd(ScaleGestureDetector detector) {
+                zoomStepTaken = false;
+            }
+        });
+
+        tapDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDoubleTap(MotionEvent e) {
+                setZoom(zoom + 1);
+
+                return true;
+            }
+        });
+
+        setClickable(true);
+        setFocusable(true);
+    }
+
+    // ------------------------------------------------------------------ gesture
+
+    /**
+     * Drag pans, pinch and double-tap zoom. No rotation and no fling: an
+     * emergency screen should move exactly as much as the finger does.
+     *
+     * <p>{@code requestDisallowInterceptTouchEvent} matters because AED detail
+     * puts this view inside a ScrollView — without it a vertical drag would
+     * scroll the page instead of the map.
+     */
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        scaleDetector.onTouchEvent(event);
+        tapDetector.onTouchEvent(event);
+
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+
+                lastTouchX = event.getX();
+                lastTouchY = event.getY();
+
+                return true;
+
+            case MotionEvent.ACTION_MOVE:
+                if (!scaleDetector.isInProgress()) {
+                    panBy(event.getX() - lastTouchX, event.getY() - lastTouchY);
+                }
+
+                lastTouchX = event.getX();
+                lastTouchY = event.getY();
+
+                return true;
+
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+
+                return true;
+
+            default:
+                return true;
+        }
+    }
+
+    /** Moves the centre by a pixel delta, in this zoom's Mercator space. */
+    private void panBy(float dx, float dy) {
+        if (!hasCenter) {
+            return;
+        }
+
+        double worldX = worldX(centerLng) - dx;
+        double worldY = worldY(centerLat) - dy;
+
+        centerLng = lngFromWorldX(worldX);
+        centerLat = latFromWorldY(worldY);
+
+        // Wrap longitude, clamp latitude: the Mercator square ends at ±85.
+        if (centerLng > 180d) {
+            centerLng -= 360d;
+        } else if (centerLng < -180d) {
+            centerLng += 360d;
+        }
+
+        centerLat = Math.max(-85.05112878d, Math.min(85.05112878d, centerLat));
+        invalidate();
+    }
+
+    private void setZoom(int newZoom) {
+        this.zoom = Math.max(3, Math.min(19, newZoom));
+        invalidate();
     }
 
     // ------------------------------------------------------------------ setup
@@ -217,6 +341,16 @@ public final class TileMapView extends View {
 
         return (0.5d - Math.log((1d + sin) / (1d - sin)) / (4d * Math.PI))
                 * (1L << zoom) * TILE_PX;
+    }
+
+    private double lngFromWorldX(double worldX) {
+        return worldX / ((1L << zoom) * (double) TILE_PX) * 360d - 180d;
+    }
+
+    private double latFromWorldY(double worldY) {
+        double n = Math.PI - (2d * Math.PI * worldY) / ((1L << zoom) * (double) TILE_PX);
+
+        return Math.toDegrees(Math.atan(Math.sinh(n)));
     }
 
     // ------------------------------------------------------------------ tiles

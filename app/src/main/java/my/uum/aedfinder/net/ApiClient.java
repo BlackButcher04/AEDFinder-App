@@ -2,6 +2,7 @@ package my.uum.aedfinder.net;
 
 import my.uum.aedfinder.model.Aed;
 import my.uum.aedfinder.model.AlertResult;
+import my.uum.aedfinder.model.AlertRow;
 import my.uum.aedfinder.model.AppConfig;
 import my.uum.aedfinder.prefs.Session;
 
@@ -216,6 +217,33 @@ public final class ApiClient {
      */
     public JSONObject alert(long alertId) throws ApiException {
         return request("GET", "/api/alerts/" + alertId, null, session.token(), timeoutMs);
+    }
+
+    /**
+     * UC_04 list: the signed-in reporter's own alerts, newest first.
+     *
+     * <p>Guests have no token and their reports carry no reporter id, so this
+     * can never return somebody else's alert — and it returns nothing for a
+     * guest at all.
+     */
+    public List<AlertRow> myAlerts() throws ApiException {
+        JSONObject root = request("GET", "/api/alerts", null, session.token(), timeoutMs);
+        JSONArray array = root.optJSONArray("alerts");
+        List<AlertRow> rows = new ArrayList<>();
+
+        if (array == null) {
+            return rows;
+        }
+
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject entry = array.optJSONObject(i);
+
+            if (entry != null) {
+                rows.add(AlertRow.fromJson(entry));
+            }
+        }
+
+        return rows;
     }
 
     // -------------------------------------------------------------- plumbing
