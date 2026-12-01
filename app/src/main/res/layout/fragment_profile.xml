@@ -90,6 +90,22 @@
             tools:text="Server: http://10.0.2.2:8080" />
 
         <TextView
+            android:id="@+id/profileTerms"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:gravity="center_vertical"
+            android:text="@string/terms_profile"
+            android:textColor="@color/primary_700" />
+
+        <TextView
+            android:id="@+id/profileTermsState"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink_400" />
+
+        <TextView
             style="@style/Text.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

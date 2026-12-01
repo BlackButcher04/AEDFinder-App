@@ -32,6 +32,7 @@ public final class LoginActivity extends AppCompatActivity {
     private EditText password;
     private ProgressBar progress;
     private TextView error;
+    private android.widget.CheckBox terms;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +46,12 @@ public final class LoginActivity extends AppCompatActivity {
         password = findViewById(R.id.loginPassword);
         progress = findViewById(R.id.loginProgress);
         error = findViewById(R.id.loginError);
+        terms = findViewById(R.id.loginTermsAccept);
+
+        terms.setChecked(my.uum.aedfinder.terms.Terms.isAccepted(this));
+
+        findViewById(R.id.loginTermsLink).setOnClickListener(v ->
+                startActivity(new Intent(this, TermsActivity.class)));
 
         if (!session.email().isEmpty()) {
             email.setText(session.email());
@@ -62,6 +69,12 @@ public final class LoginActivity extends AppCompatActivity {
         String pass = text(password);
 
         error.setVisibility(View.GONE);
+
+        if (!terms.isChecked()) {
+            showError(getString(R.string.terms_required));
+
+            return;
+        }
 
         if (mail.isEmpty() || !mail.contains("@")) {
             showError(getString(R.string.auth_email));
@@ -109,6 +122,10 @@ public final class LoginActivity extends AppCompatActivity {
     }
 
     void toMain() {
+        // Acceptance is recorded only once the account action actually
+        // succeeds; a failed sign-in is not consent.
+        my.uum.aedfinder.terms.Terms.accept(this);
+
         getSharedPreferences(OnboardingActivity.PREFS, MODE_PRIVATE)
                 .edit()
                 .putBoolean(OnboardingActivity.KEY_DONE, true)

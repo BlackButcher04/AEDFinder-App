@@ -74,6 +74,9 @@ public final class ProfileFragment extends Fragment {
         });
 
         server.setOnClickListener(v -> showServerDialog());
+
+        view.findViewById(R.id.profileTerms).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), TermsActivity.class)));
     }
 
     @Override
@@ -99,6 +102,18 @@ public final class ProfileFragment extends Fragment {
         }
 
         server.setText(getString(R.string.home_server, session.baseUrl()));
+
+        TextView termsState = requireView().findViewById(R.id.profileTermsState);
+
+        if (my.uum.aedfinder.terms.Terms.isAccepted(requireContext())) {
+            termsState.setText(getString(
+                    R.string.terms_accepted,
+                    my.uum.aedfinder.terms.Terms.VERSION,
+                    my.uum.aedfinder.terms.Terms.acceptedAt(requireContext())
+            ));
+        } else {
+            termsState.setText(R.string.terms_not_accepted);
+        }
     }
 
     private static String initials(String fullName) {

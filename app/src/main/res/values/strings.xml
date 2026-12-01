@@ -183,6 +183,24 @@
     <string name="queued_note">Do not close the app. If the alert cannot be sent, call 999 directly.</string>
     <string name="queued_retry">Retry now</string>
 
+    <!-- Terms and privacy (docs/TERMS_AND_PRIVACY.md v1.0) -->
+    <string name="terms_title">Terms &amp; Privacy Policy</string>
+    <string name="terms_version_line">Version %1$s · effective %2$s</string>
+    <string name="terms_close">Close</string>
+    <string name="terms_missing">The policy could not be loaded from this build.</string>
+    <string name="terms_accept">I accept the Terms and Privacy Policy</string>
+    <string name="terms_read">Read the Terms and Privacy Policy</string>
+    <string name="terms_required">Accept the Terms and Privacy Policy to continue.</string>
+    <string name="terms_profile">Terms &amp; privacy policy</string>
+    <string name="terms_accepted">Accepted version %1$s on %2$s (UTC)</string>
+    <string name="terms_not_accepted">Not yet accepted</string>
+
+    <!-- First-run location rationale -->
+    <string name="loc_rationale_title">Allow location access?</string>
+    <string name="loc_rationale_body">AEDFinder uses your location only when you search for an AED or send an alert: to sort AEDs by distance and to tell the hospital where you are. It is not tracked in the background, and the app works with a manual campus zone if you decline.</string>
+    <string name="loc_rationale_allow">Allow location</string>
+    <string name="loc_rationale_later">Not now</string>
+
     <!-- Default API origin: emulator alias for the host loopback. -->
     <string name="default_base_url" translatable="false">http://10.0.2.2:8080</string>
 </resources>

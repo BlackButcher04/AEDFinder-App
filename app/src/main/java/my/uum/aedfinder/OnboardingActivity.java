@@ -27,6 +27,8 @@ public final class OnboardingActivity extends AppCompatActivity {
 
     public static final String PREFS = "aedfinder_onboarding";
     public static final String KEY_DONE = "done";
+    private static final String KEY_LOCATION_ASKED = "location_asked";
+    private static final int REQ_LOCATION = 71;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +64,22 @@ public final class OnboardingActivity extends AppCompatActivity {
         AppConfig config = app.config();
         final double lat = config.defaultLat;
         final double lng = config.defaultLng;
+
+        // First install: explain why the app wants location before the system
+        // prompt appears. Asking cold gets a reflexive deny, and a deny here
+        // means the AED list cannot be sorted by distance.
+        if (!prefs.getBoolean(KEY_LOCATION_ASKED, false)) {
+            prefs.edit().putBoolean(KEY_LOCATION_ASKED, true).apply();
+
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.loc_rationale_title)
+                    .setMessage(R.string.loc_rationale_body)
+                    .setPositiveButton(R.string.loc_rationale_allow, (dialog, which) ->
+                            new my.uum.aedfinder.location.FixProvider(this)
+                                    .requestPermission(REQ_LOCATION))
+                    .setNegativeButton(R.string.loc_rationale_later, null)
+                    .show();
+        }
 
         app.io().execute(() -> {
             try {

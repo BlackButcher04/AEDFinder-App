@@ -196,6 +196,44 @@ an `https://` host (the Cloudflare tunnel, the named tunnel). The cleartext
 exemptions for `10.0.2.2`, `127.0.0.1` and the Tailscale address exist only in
 the debug variant.
 
+## Terms, consent and location permission
+
+The policy ships in the app: `app/src/main/assets/terms_and_privacy.md` is a
+verbatim copy of `docs/TERMS_AND_PRIVACY.md` from the server repository
+(version 1.0, effective 1 December 2026). Bundling it means the user can read
+what they are accepting without a connection.
+
+- **Where it is shown:** `TermsActivity`, opened from Log in, Register and
+  Profile. It is rendered by `Terms.format()`, which reflows the 80-column
+  Markdown for a phone rather than dumping it raw.
+- **Consent gate:** Log in and Register both require the checkbox; submitting
+  without it fails with "Accept the Terms and Privacy Policy to continue."
+  Acceptance is recorded only after the account action succeeds — a failed
+  sign-in is not consent.
+- **Recorded:** version and UTC timestamp, on the device
+  (`aedfinder_terms` preferences), shown on Profile as
+  "Accepted version 1.0 on …". Changing `Terms.VERSION` invalidates the stored
+  acceptance and re-asks.
+- **Location rationale first:** on first launch the Welcome screen explains
+  why location is needed *before* the system prompt appears, with
+  "Allow location" and "Not now". Declining leaves the manual campus zone path
+  intact.
+
+**Two things to finish before this is publishable.**
+
+1. **`[OPERATOR NAME]` and `[SUPPORT EMAIL]` are still placeholders** in the
+   policy text. They appear in the app now, so they must be filled in the
+   server repo's document and the asset recopied.
+2. **Consent is not recorded server-side.** The policy itself flags this:
+   *"the database has no table storing who accepted which version and when …
+   Adding it is a schema and API change."* Until that lands, acceptance is
+   provable only on the device it was made on. The suggested shape is
+   `PUBLIC_USER.terms_version` + `terms_accepted_at`, written by
+   `POST /api/auth/register` and `/api/auth/login` (or a dedicated
+   `POST /api/profile/consent`), which also gives the portal an auditable
+   record — consistent with the append-only `AUDIT_TRAIL` the rest of the
+   system relies on.
+
 ## Verification performed
 
 | Check | Result |
@@ -209,7 +247,7 @@ the debug variant.
 | Sign-in against the local API | Welcome → Log in → Home showed "Hi, Nurul" with initials, proving the token reached the session |
 | Hospital dispatch loop | Staff dispatched `UNIT-01` to `ALT-2026-0008` in the portal; the app changed from `PENDING` to `ACTIVE` and showed `Ambulance: UNIT-01` within one 5 s poll, unprompted |
 | Signed release APK | `assembleRelease --offline` → 5.6 MB APK, `apksigner verify` passes on APK Signature Scheme v2 with the certificate above |
-| Screens | `docs/screenshots/v2/`: welcome, login, register, home, find-aed, find-aed-no-location, emergency, aed-detail, cpr-guide, alert-sent, profile |
+| Screens | `docs/screenshots/v2/`: welcome, login, register, home, find-aed, find-aed-no-location, emergency, aed-detail, cpr-guide, alert-sent, profile, terms, terms-gate, permission-rationale |
 
 The alerts created during verification (ids 9–13 on the dev database) are real
 rows in the demo dataset. Delete them if the seeded board must stay at 1

@@ -36,6 +36,7 @@ public final class RegisterActivity extends AppCompatActivity {
     private EditText contact;
     private ProgressBar progress;
     private TextView error;
+    private android.widget.CheckBox terms;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +53,12 @@ public final class RegisterActivity extends AppCompatActivity {
         contact = findViewById(R.id.regContact);
         progress = findViewById(R.id.regProgress);
         error = findViewById(R.id.regError);
+        terms = findViewById(R.id.regTermsAccept);
+
+        terms.setChecked(my.uum.aedfinder.terms.Terms.isAccepted(this));
+
+        findViewById(R.id.regTermsLink).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, TermsActivity.class)));
 
         findViewById(R.id.regSubmit).setOnClickListener(v -> submit());
     }
@@ -64,6 +71,12 @@ public final class RegisterActivity extends AppCompatActivity {
         String emergencyContact = LoginActivity.text(contact);
 
         error.setVisibility(View.GONE);
+
+        if (!terms.isChecked()) {
+            showError(getString(R.string.terms_required));
+
+            return;
+        }
 
         if (fullName.length() < 2) {
             showError(getString(R.string.auth_full_name));
@@ -127,6 +140,8 @@ public final class RegisterActivity extends AppCompatActivity {
     }
 
     private void toMain() {
+        my.uum.aedfinder.terms.Terms.accept(this);
+
         getSharedPreferences(OnboardingActivity.PREFS, MODE_PRIVATE)
                 .edit()
                 .putBoolean(OnboardingActivity.KEY_DONE, true)

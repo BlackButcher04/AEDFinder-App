@@ -88,6 +88,25 @@
             android:text="@string/login_forgot"
             android:textColor="@color/primary_700" />
 
+        <CheckBox
+            android:id="@+id/loginTermsAccept"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:buttonTint="@color/primary_600"
+            android:text="@string/terms_accept"
+            android:textColor="@color/ink_800"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/loginTermsLink"
+            style="@style/Text.BodyStrong"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/touch_min"
+            android:gravity="center_vertical"
+            android:text="@string/terms_read"
+            android:textColor="@color/primary_700" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/loginSubmit"
             style="@style/Widget.AedFinder.Button.Primary"
