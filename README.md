@@ -28,7 +28,7 @@ set on "00 · Foundations".
 | CPR & AED guide | `CprGuideActivity` | Built — static guidance from the design |
 | Emergency alert sent | `AlertSentActivity` | Built — reference, nearest AED, progress, no-AED state (M-15c) |
 | Alerts | `AlertsFragment` | Built — the signed-in reporter's own alerts from `GET /api/alerts`, newest first; tapping a row opens the alert screen |
-| Profile | `ProfileFragment` | Placeholder body; sign-in and the server address live here |
+| Profile | `ProfileFragment` | Built — account plus emergency information from `GET /api/profile`; edited on `ProfileEditActivity` |
 
 `MainActivity` hosts the tabs with a `BottomNavigationView` styled from the
 design (84dp bar, 26dp top radius, 11sp labels, 22dp icons).
@@ -281,15 +281,6 @@ Two things to know when testing this on a device that already ran the app:
 The operator details are complete in the policy: **OS Group 06**,
 **group06os@uum.com**, and Universiti Utara Malaysia, 06010 UUM Sintok, Kedah
 Darul Aman, Malaysia.
-2. **Consent is not recorded server-side.** The policy itself flags this:
-   *"the database has no table storing who accepted which version and when …
-   Adding it is a schema and API change."* Until that lands, acceptance is
-   provable only on the device it was made on. The suggested shape is
-   `PUBLIC_USER.terms_version` + `terms_accepted_at`, written by
-   `POST /api/auth/register` and `/api/auth/login` (or a dedicated
-   `POST /api/profile/consent`), which also gives the portal an auditable
-   record — consistent with the append-only `AUDIT_TRAIL` the rest of the
-   system relies on.
 
 ## Server endpoints this client uses
 
@@ -301,6 +292,8 @@ Darul Aman, Malaysia.
 | `POST /api/alerts` | optional token | SOS; a token makes the report followable |
 | `GET /api/alerts` | **token required** | The Alerts tab — the reporter's own alerts only |
 | `GET /api/alerts/{id}` | **token required** | Live status and dispatch polling |
+| `GET /api/profile` | **token required** | Account plus blood type, emergency contact, medical notes |
+| `POST /api/profile` (also `PATCH`) | **token required** | Saving emergency information. POST is used because `HttpURLConnection` rejects PATCH outside Android; the server accepts either |
 
 `GET /api/alerts` was added for this client: it selects from
 `v_alert_board` where `reporter_user_id` matches the token's user, newest

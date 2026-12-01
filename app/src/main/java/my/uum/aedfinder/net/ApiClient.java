@@ -4,6 +4,7 @@ import my.uum.aedfinder.model.Aed;
 import my.uum.aedfinder.model.AlertResult;
 import my.uum.aedfinder.model.AlertRow;
 import my.uum.aedfinder.model.AppConfig;
+import my.uum.aedfinder.model.Profile;
 import my.uum.aedfinder.prefs.Session;
 
 import org.json.JSONArray;
@@ -150,6 +151,20 @@ public final class ApiClient {
         );
 
         return aedList(request("GET", path, null, null, timeoutMs));
+    }
+
+    /**
+     * UC_11 profile: the signed-in user's account and emergency information.
+     *
+     * <p>The update is sent as POST because {@code HttpURLConnection} rejects
+     * PATCH off Android; the server accepts both.
+     */
+    public Profile profile() throws ApiException {
+        return Profile.fromJson(request("GET", "/api/profile", null, session.token(), timeoutMs));
+    }
+
+    public Profile updateProfile(JSONObject patch) throws ApiException {
+        return Profile.fromJson(request("POST", "/api/profile", patch, session.token(), timeoutMs));
     }
 
     // ---------------------------------------------------------------- alerts

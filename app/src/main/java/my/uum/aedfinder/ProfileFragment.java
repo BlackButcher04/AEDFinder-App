@@ -16,20 +16,18 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 
+import my.uum.aedfinder.model.Profile;
+import my.uum.aedfinder.net.ApiException;
 import my.uum.aedfinder.prefs.Session;
 
 import java.util.Locale;
 
 /**
- * Tab 5 of 5 — Profile (Figma M-11c / M-13).
+ * Tab 5 of 5 — Profile (Figma M-11c), with the emergency information the
+ * hospital actually receives with an alert.
  *
- * <p>The designed profile shows emergency information read from
- * {@code PUBLIC_USER} (blood type, emergency contact, medical notes). Those
- * columns exist but the API has no read or update route for them, so the body
- * states that instead of showing invented values.
- *
- * <p>Sign-in now opens the designed {@link LoginActivity}, and the server
- * address stays here because it is the one setting a demo actually needs.
+ * <p>Read from {@code GET /api/profile}, edited on {@link ProfileEditActivity}.
+ * A guest sees the sign-in offer instead of an empty form.
  */
 public final class ProfileFragment extends Fragment {
 
@@ -39,7 +37,13 @@ public final class ProfileFragment extends Fragment {
     private TextView avatar;
     private TextView name;
     private TextView email;
+    private TextView blood;
+    private TextView contact;
+    private TextView notes;
+    private TextView guest;
     private TextView server;
+    private TextView termsState;
+    private View infoCard;
     private MaterialButton signIn;
 
     @Nullable
@@ -62,7 +66,13 @@ public final class ProfileFragment extends Fragment {
         avatar = view.findViewById(R.id.profileAvatar);
         name = view.findViewById(R.id.profileName);
         email = view.findViewById(R.id.profileEmail);
+        blood = view.findViewById(R.id.profileBloodType);
+        contact = view.findViewById(R.id.profileContact);
+        notes = view.findViewById(R.id.profileNotes);
+        guest = view.findViewById(R.id.profileGuest);
         server = view.findViewById(R.id.profileServer);
+        termsState = view.findViewById(R.id.profileTermsState);
+        infoCard = view.findViewById(R.id.profileInfoCard);
         signIn = view.findViewById(R.id.profileSignIn);
 
         signIn.setOnClickListener(v -> {
@@ -72,6 +82,9 @@ public final class ProfileFragment extends Fragment {
                 startActivity(new Intent(requireContext(), LoginActivity.class));
             }
         });
+
+        view.findViewById(R.id.profileEdit).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), ProfileEditActivity.class)));
 
         server.setOnClickListener(v -> showServerDialog());
 
@@ -93,17 +106,23 @@ public final class ProfileFragment extends Fragment {
             avatar.setText(initials(full));
             signIn.setText(R.string.auth_sign_out);
             signIn.setTextColor(requireContext().getColor(R.color.danger_700));
+
+            infoCard.setVisibility(View.VISIBLE);
+            guest.setVisibility(View.GONE);
+
+            loadProfile();
         } else {
             name.setText(R.string.home_guest);
             email.setText("");
             avatar.setText("ME");
             signIn.setText(R.string.auth_sign_in);
             signIn.setTextColor(requireContext().getColor(R.color.primary_700));
+
+            infoCard.setVisibility(View.GONE);
+            guest.setVisibility(View.VISIBLE);
         }
 
         server.setText(getString(R.string.home_server, session.baseUrl()));
-
-        TextView termsState = requireView().findViewById(R.id.profileTermsState);
 
         if (my.uum.aedfinder.terms.Terms.isAccepted(requireContext())) {
             termsState.setText(getString(
@@ -114,6 +133,36 @@ public final class ProfileFragment extends Fragment {
         } else {
             termsState.setText(R.string.terms_not_accepted);
         }
+    }
+
+    private void loadProfile() {
+        app.io().execute(() -> {
+            try {
+                Profile profile = app.api().profile();
+
+                app.main().post(() -> {
+                    if (!isAdded()) {
+                        return;
+                    }
+
+                    blood.setText(profile.bloodType.isEmpty()
+                            ? getString(R.string.profile_not_set)
+                            : profile.bloodType);
+                    contact.setText(profile.emergencyContact.isEmpty()
+                            ? getString(R.string.profile_not_set)
+                            : profile.emergencyContact);
+                    notes.setText(profile.medicalNotes.isEmpty()
+                            ? getString(R.string.profile_not_set)
+                            : profile.medicalNotes);
+                });
+            } catch (ApiException e) {
+                app.main().post(() -> {
+                    if (isAdded()) {
+                        notes.setText(e.getMessage());
+                    }
+                });
+            }
+        });
     }
 
     private static String initials(String fullName) {

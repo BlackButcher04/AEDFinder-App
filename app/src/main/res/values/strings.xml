@@ -87,6 +87,30 @@
     <string name="alerts_no_dispatch">No ambulance assigned yet</string>
     <string name="profile_title">Profile</string>
     <string name="profile_body">Blood type, emergency contact and medical notes are stored on PUBLIC_USER, but the API has no read or update route for them yet.</string>
+    <string name="profile_emergency_title">Emergency information</string>
+    <string name="profile_blood_type">Blood type</string>
+    <string name="profile_contact">Emergency contact</string>
+    <string name="profile_notes">Medical notes</string>
+    <string name="profile_not_set">Not set</string>
+    <string name="profile_edit">Edit emergency information</string>
+    <string name="profile_edit_title">Edit emergency information</string>
+    <string name="profile_save">Save changes</string>
+    <string name="profile_saved">Emergency information saved</string>
+    <string name="profile_loading">Loading your profile…</string>
+    <string name="profile_guest">Sign in to view and edit your emergency information.</string>
+    <string name="profile_emergency_hint">These details travel with your alert, so the hospital knows how to reach someone and what to expect.</string>
+
+    <string-array name="blood_types">
+        <item>Not set</item>
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
     <string name="phase2_note">Planned — API work required</string>
 
     <!-- Shared -->

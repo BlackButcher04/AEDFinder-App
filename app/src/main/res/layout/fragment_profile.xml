@@ -29,7 +29,7 @@
                 android:background="@drawable/bg_avatar"
                 android:gravity="center"
                 android:textColor="@color/primary_700"
-                tools:text="QA" />
+                tools:text="NI" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -43,7 +43,7 @@
                     style="@style/Text.H2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    tools:text="Qasem Abdullah" />
+                    tools:text="Nurul Izzah" />
 
                 <TextView
                     android:id="@+id/profileEmail"
@@ -51,40 +51,132 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    tools:text="qasem@student.uum.edu.my" />
+                    tools:text="public@aedfinder.local" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Signed-in: emergency information -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/profileInfoCard"
+            style="@style/Widget.AedFinder.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    style="@style/Text.H3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_emergency_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_blood_type"
+                        android:textColor="@color/ink_600" />
+
+                    <TextView
+                        android:id="@+id/profileBloodType"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="O+" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_contact"
+                        android:textColor="@color/ink_600" />
+
+                    <TextView
+                        android:id="@+id/profileContact"
+                        style="@style/Text.BodyStrong"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="+60123456789" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_notes"
+                        android:textColor="@color/ink_600" />
+
+                    <TextView
+                        android:id="@+id/profileNotes"
+                        style="@style/Text.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.6"
+                        android:gravity="end"
+                        tools:text="Asthma inhaler in bag" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/profileEdit"
+                    style="@style/Widget.AedFinder.Button.Outline"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/control_height"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:text="@string/profile_edit" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <TextView
+            android:id="@+id/profileGuest"
             style="@style/Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_24"
-            android:text="@string/profile_title"
-            android:textColor="@color/ink_900"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/Text.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_4"
-            android:text="@string/profile_body"
-            android:textColor="@color/ink_600" />
+            android:text="@string/profile_guest"
+            android:textColor="@color/ink_600"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/profileSignIn"
-            style="@style/Widget.AedFinder.Button.Outline"
+            style="@style/Widget.AedFinder.Button.Primary"
             android:layout_width="match_parent"
             android:layout_height="@dimen/control_height"
-            android:layout_marginTop="@dimen/space_24"
-            tools:text="Sign in" />
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/auth_sign_in" />
 
         <TextView
             android:id="@+id/profileServer"
             style="@style/Text.Caption"
             android:layout_width="match_parent"
             android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_8"
             android:gravity="center_vertical"
             android:textColor="@color/primary_700"
             tools:text="Server: http://10.0.2.2:8080" />
@@ -104,13 +196,5 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/ink_400" />
-
-        <TextView
-            style="@style/Text.Caption"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/profile_body"
-            android:textColor="@color/ink_400"
-            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
