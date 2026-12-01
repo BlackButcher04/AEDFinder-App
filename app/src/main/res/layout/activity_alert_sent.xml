@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_8"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_32">
+
+        <LinearLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_circle_success_tint"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@string/sent_title"
+                android:src="@drawable/ic_check"
+                app:tint="@color/success_700" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.H1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:text="@string/sent_title" />
+
+        <TextView
+            android:id="@+id/sentRef"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:textColor="@color/ink_600"
+            tools:text="Reference ALT-2026-0009" />
+
+        <TextView
+            android:id="@+id/sentDispatch"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/sent_dispatch_none"
+            android:textColor="@color/ink_500" />
+
+        <!-- Nearest AED -->
+        <TextView
+            style="@style/Text.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/sent_nearest" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/sentAedCard"
+            style="@style/Widget.AedFinder.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/space_16"
+                android:paddingTop="14dp"
+                android:paddingEnd="@dimen/space_16"
+                android:paddingBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/sentBadge"
+                        style="@style/Widget.AedFinder.Badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableTint="@color/ink_500"
+                        tools:text="AVAILABLE" />
+
+                    <TextView
+                        android:id="@+id/sentDistance"
+                        style="@style/Text.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textColor="@color/ink_500"
+                        tools:text="at this location" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/sentAedName"
+                    style="@style/Text.H3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    tools:text="Sultanah Bahiyah Library" />
+
+                <TextView
+                    android:id="@+id/sentAedFloor"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/ink_600"
+                    tools:text="Ground floor · Main entrance" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/sentAedEmpty"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:text="@string/sent_no_aed"
+            android:textColor="@color/ink_600"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Response progress -->
+        <TextView
+            style="@style/Text.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/sent_progress" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/sentStep1"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/sentDot1"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/bg_dot"
+                    android:backgroundTint="@color/primary_600" />
+
+                <TextView
+                    android:id="@+id/sentStep1Label"
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:text="@string/status_pending"
+                    android:textColor="@color/ink_600" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sentStep2"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/sentDot2"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/bg_dot"
+                    android:backgroundTint="@color/line_200" />
+
+                <TextView
+                    android:id="@+id/sentStep2Label"
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:text="@string/sent_dispatch_none"
+                    android:textColor="@color/ink_500" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/sentPollNote"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:textColor="@color/ink_500"
+            tools:text="Following this report live." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sentCall"
+            style="@style/Widget.AedFinder.Button.Sos"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/sent_call" />
+    </LinearLayout>
+</ScrollView>

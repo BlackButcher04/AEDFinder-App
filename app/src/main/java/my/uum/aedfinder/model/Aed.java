@@ -80,6 +80,25 @@ public final class Aed {
         return String.format(Locale.UK, "%.2f km", distanceKm);
     }
 
+    /** Compact form for cards: "120 m" under a kilometre, "1.2 km" above. */
+    public String distanceShort() {
+        if (distanceKm < 0d) {
+            return "";
+        }
+
+        if (isAtLocation()) {
+            return "at this location";
+        }
+
+        if (distanceKm < 1d) {
+            long metres = Math.round(distanceKm * 1000d / 10d) * 10L;
+
+            return metres + " m";
+        }
+
+        return String.format(Locale.UK, "%.1f km", distanceKm);
+    }
+
     public boolean isAvailable() {
         return STATUS_AVAILABLE.equals(status);
     }

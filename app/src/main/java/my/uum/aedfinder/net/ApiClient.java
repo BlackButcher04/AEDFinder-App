@@ -155,6 +155,17 @@ public final class ApiClient {
             String incidentType,
             String phone
     ) throws ApiException {
+        return createAlert(lat, lng, accuracyM, incidentType, phone, null);
+    }
+
+    public AlertResult createAlert(
+            double lat,
+            double lng,
+            Integer accuracyM,
+            String incidentType,
+            String phone,
+            String remarks
+    ) throws ApiException {
         JSONObject body = new JSONObject();
 
         try {
@@ -169,6 +180,10 @@ public final class ApiClient {
 
             if (phone != null && !phone.trim().isEmpty()) {
                 body.put("reporter_phone", phone.trim());
+            }
+
+            if (remarks != null && !remarks.trim().isEmpty()) {
+                body.put("remarks", remarks.trim());
             }
 
             body.put("device_time", deviceTime());

@@ -1,29 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Design tokens from BUILD_PLAN Appendix A.
-
-  Named by role, not by hue, so the Android client and the PHP portal stay
-  visually identical when the palette changes in one place.
+  AEDFinder design tokens, from the Figma "00 · Foundations" page.
+  Named by role exactly as the design does, so a designer's vocabulary and
+  this file stay in step.
 -->
 <resources>
+    <!-- Brand & primary -->
     <color name="brand_navy">#FF17365D</color>
-    <color name="action_blue">#FF2563EB</color>
-    <color name="action_tint">#FFEFF6FF</color>
+    <color name="primary_600">#FF2563EB</color>
+    <color name="primary_700">#FF1D4ED8</color>
+    <color name="primary_tint">#FFEFF6FF</color>
+    <color name="primary_border">#FFBFDBFE</color>
 
-    <color name="emergency_red">#FFDC2626</color>
-    <color name="emergency_tint">#FFFEF2F2</color>
+    <!-- Danger -->
+    <color name="danger_600">#FFDC2626</color>
+    <color name="danger_700">#FFB91C1C</color>
+    <color name="danger_tint">#FFFEF2F2</color>
 
-    <color name="success">#FF047857</color>
+    <!-- Success -->
+    <color name="success_700">#FF047857</color>
     <color name="success_tint">#FFECFDF5</color>
 
-    <color name="warning">#FFF59E0B</color>
+    <!-- Warning & caution -->
+    <color name="warning_700">#FF92400E</color>
+    <color name="warning_tint">#FFFFFBEB</color>
+    <color name="caution_700">#FFC2410C</color>
+    <color name="caution_tint">#FFFFF7ED</color>
 
-    <color name="text_strong">#FF1E293B</color>
-    <color name="text_muted">#FF475569</color>
+    <!-- Ink -->
+    <color name="ink_900">#FF0F172A</color>
+    <color name="ink_800">#FF1E293B</color>
+    <color name="ink_600">#FF475569</color>
+    <color name="ink_500">#FF64748B</color>
+    <color name="ink_400">#FF94A3B8</color>
 
-    <color name="border">#FFE2E8F0</color>
-    <color name="surface">#FFFFFFFF</color>
-    <color name="canvas">#FFF8FAFC</color>
+    <!-- Lines & surfaces -->
+    <color name="line_200">#FFE2E8F0</color>
+    <color name="line_100">#FFF1F5F9</color>
+    <color name="surface_0">#FFFFFFFF</color>
+    <color name="surface_50">#FFF8FAFC</color>
+
+    <!-- Map -->
+    <color name="map_base">#FFEAF0E8</color>
+    <color name="map_grid">#FFDCE6D9</color>
 
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>

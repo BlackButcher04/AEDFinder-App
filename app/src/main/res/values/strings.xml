@@ -1,83 +1,101 @@
 <resources>
     <string name="app_name">AEDFinder</string>
-    <string name="app_tagline">Find the nearest defibrillator. Alert the hospital.</string>
+
+    <!-- Tab bar -->
+    <string name="tab_home">Home</string>
+    <string name="tab_find_aed">Find AED</string>
+    <string name="tab_emergency">Emergency</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="tab_profile">Profile</string>
 
     <!-- Home -->
-    <string name="home_sos">CALL FOR HELP</string>
-    <string name="home_sos_hint">Sends your location and the nearest AED to the hospital.</string>
-    <string name="home_nearby">Nearby AEDs</string>
-    <string name="home_sign_in">Sign in</string>
-    <string name="home_signed_in">Signed in as %1$s</string>
-    <string name="home_guest">Not signed in — you can still send an SOS as a guest.</string>
-    <string name="home_server">Server: %1$s</string>
-    <string name="home_signed_in_toast">Signed in</string>
-    <string name="home_disclaimer">AEDFinder does not replace the emergency services. Call 999 for an ambulance.</string>
+    <string name="home_greeting">Hi, %1$s</string>
+    <string name="home_greeting_guest">Hi there</string>
+    <string name="home_location">UUM · %1$s, %2$s</string>
+    <string name="home_sos_title">In an emergency</string>
+    <string name="home_sos_body">Sends your GPS, contact details and nearest AED to the hospital emergency department.</string>
+    <string name="home_sos_button">I NEED AN AMBULANCE NOW</string>
+    <string name="home_search_hint">Search AED or building</string>
+    <string name="home_nearest">Nearest AED</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_guide">CPR &amp; AED guide</string>
+    <string name="home_loading">Finding nearest AED…</string>
+    <string name="home_no_aed">No AED on record within range.</string>
 
-    <!-- Confirm -->
-    <string name="confirm_title">Confirm emergency</string>
-    <string name="confirm_incident">What is happening?</string>
-    <string name="confirm_phone">Your phone number</string>
-    <string name="confirm_phone_hint">Used to identify this report. 7–20 digits.</string>
-    <string name="confirm_location">Location</string>
-    <string name="confirm_zone">Or pick a campus zone</string>
-    <string name="confirm_zone_placeholder">Select a zone…</string>
-    <string name="confirm_use_gps">Use my location</string>
-    <string name="confirm_send">SEND SOS</string>
-    <string name="confirm_cancel">Cancel</string>
-    <string name="confirm_accuracy">GPS accuracy ±%1$d m</string>
-    <string name="confirm_accuracy_stale">Last known fix ±%1$d m</string>
-    <string name="confirm_no_location">No location yet. Pick a campus zone below, or tap “Use my location”.</string>
-    <string name="confirm_permission_needed">Location permission not granted. Pick a zone, or tap “Use my location” and allow access.</string>
-    <string name="confirm_zone_selected">Manual zone: %1$s</string>
-    <string name="confirm_sending">Sending…</string>
-    <string name="confirm_locating">Finding your location…</string>
-    <string name="confirm_accuracy_too_low">GPS accuracy is ±%1$d m, worse than the 100 m limit. Move outdoors, or pick a campus zone.</string>
-    <string name="confirm_accuracy_server">The server rejected this fix as too imprecise. Pick a campus zone instead.</string>
-    <string name="confirm_rate_limited">Too many reports from this number in the last 10 minutes. Call 999.</string>
-    <string name="confirm_phone_invalid">That phone number does not look right. Use 7–20 digits.</string>
-    <string name="confirm_retrying">No answer. Retrying (%1$d of %2$d)…</string>
-    <string name="confirm_failed">Could not reach the hospital. Call 999 now.</string>
-    <string name="confirm_call_999">Call 999</string>
-    <string name="confirm_retry">Retry</string>
+    <!-- Find AED -->
+    <string name="find_title">Find AED</string>
+    <string name="find_chip_nearest">Nearest first</string>
+    <string name="find_chip_available">Available only</string>
+    <string name="find_chip_all">All statuses</string>
+    <string name="find_summary">%1$d station(s) · sorted by distance</string>
+    <string name="find_empty">No AED matches this search.</string>
+    <string name="find_loading">Looking up AEDs…</string>
+    <string name="find_map_note">Map view is not part of this build.</string>
 
-    <!-- Result -->
-    <string name="result_title">Report sent</string>
-    <string name="result_ref_label">Alert reference</string>
-    <string name="result_status">Status: %1$s</string>
-    <string name="result_incident">Reported as: %1$s</string>
-    <string name="result_aed_label">Nearest AED</string>
-    <string name="result_aed_none">No AED on record within range. Follow the ambulance crew’s instructions.</string>
-    <string name="result_aed_distance">%1$s away</string>
-    <string name="result_aed_here">at this location</string>
-    <string name="result_call">Call 999</string>
-    <string name="result_nearby">See all nearby AEDs</string>
-    <string name="result_refresh">Refresh status</string>
-    <string name="result_polling">Following this report live.</string>
-    <string name="result_guest_note">Sign in before reporting to follow the dispatch status here.</string>
-    <string name="result_dispatch">Ambulance: %1$s</string>
-    <string name="result_dispatch_none">No unit assigned yet.</string>
-    <string name="result_not_found">This report is no longer visible to your account.</string>
+    <!-- Emergency (send alert) -->
+    <string name="emg_overline">EMERGENCY</string>
+    <string name="emg_title">Send an emergency alert</string>
+    <string name="emg_body">Your location goes to the hospital emergency department immediately.</string>
+    <string name="emg_type">Emergency type</string>
+    <string name="emg_location">Location</string>
+    <string name="emg_locating">Getting your position…</string>
+    <string name="emg_fix">GPS on · ±%1$d m</string>
+    <string name="emg_zone">Manual zone · %1$s</string>
+    <string name="emg_no_fix">No fix yet — pick a zone below</string>
+    <string name="emg_choose_zone">Choose zone</string>
+    <string name="emg_no_fix_meta">Location services are off — choose a zone below, or use your GPS.</string>
+    <string name="emg_use_gps">Use my location</string>
+    <string name="emg_current_position">Current position</string>
+    <string name="emg_phone_required">A phone number is required for a guest report.</string>
+    <string name="emg_reporter_label">Reporter</string>
+    <string name="emg_guest_reporter">Guest — add a phone number below</string>
+    <string name="emg_notes">Notes for the dispatcher (optional)</string>
+    <string name="emg_trigger">TRIGGER EMERGENCY ALERT</string>
+    <string name="emg_confirm_title">Send emergency alert?</string>
+    <string name="emg_confirm_body">Your GPS, contact details and nearest AED will go to the hospital emergency department immediately.</string>
+    <string name="emg_confirm_cancel">Cancel</string>
+    <string name="emg_confirm_send">Send alert</string>
+    <string name="emg_sending">Sending…</string>
+    <string name="emg_accuracy_low">GPS accuracy is ±%1$d m, worse than the 100 m limit. Move outdoors, or pick a zone.</string>
 
-    <!-- Nearby -->
-    <string name="nearby_title">Nearby AEDs</string>
-    <string name="nearby_search_hint">Filter by building or location</string>
-    <string name="nearby_search">Search</string>
-    <string name="nearby_refresh">Refresh</string>
-    <string name="nearby_empty">No AEDs within range of this location.</string>
-    <string name="nearby_loading">Looking up AEDs…</string>
-    <string name="nearby_count">%1$d AED(s) nearby</string>
-    <string name="nearby_using_default">No GPS fix — showing AEDs near the campus centre.</string>
-    <string name="nearby_using_fix">Showing AEDs nearest to your location.</string>
+    <!-- Alert sent -->
+    <string name="sent_title">Emergency alert sent</string>
+    <string name="sent_ref">Reference %1$s</string>
+    <string name="sent_progress">Response progress</string>
+    <string name="sent_reported">Reported %1$s</string>
+    <string name="sent_nearest">Nearest AED</string>
+    <string name="sent_no_aed">No AED within range — your alert was still transmitted immediately.</string>
+    <string name="sent_dispatch_none">No ambulance assigned yet.</string>
+    <string name="sent_dispatch">Ambulance: %1$s</string>
+    <string name="sent_polling">Following this report live.</string>
+    <string name="sent_here">at this location</string>
+    <string name="sent_guest_note">Sign in before reporting to follow the dispatch status here.</string>
+    <string name="sent_call">CALL 999</string>
+    <string name="sent_see_alerts">See your alerts</string>
+    <string name="sent_not_found">This report is no longer visible to your account.</string>
 
-    <!-- Status labels -->
+    <!-- Placeholders (phase 2) -->
+    <string name="alerts_title">Your emergency alerts</string>
+    <string name="alerts_body">Alert history and the hospital\'s response timeline need a server endpoint that lists a reporter\'s alerts. The API today only exposes a single alert by id.</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_body">Blood type, emergency contact and medical notes are stored on PUBLIC_USER, but the API has no read or update route for them yet.</string>
+    <string name="phase2_note">Planned — API work required</string>
+
+    <!-- Shared -->
     <string name="status_available">AVAILABLE</string>
     <string name="status_in_use">IN USE</string>
-    <string name="status_maint">MAINTENANCE</string>
+    <string name="status_maint">MAINT</string>
     <string name="status_pending">PENDING</string>
     <string name="status_active">ACTIVE</string>
     <string name="status_closed">CLOSED</string>
+    <string name="status_unknown">UNKNOWN</string>
 
-    <!-- Incident types: order must match ConfirmActivity's mapping. -->
+    <string name="call_999">Call 999</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="error_generic">Something went wrong: %1$s</string>
+
+    <!-- Incident types: order must match EmergencyFragment\'s mapping. -->
     <string-array name="incident_labels">
         <item>Cardiac arrest</item>
         <item>Unresponsive person</item>
@@ -85,7 +103,7 @@
         <item>Not sure</item>
     </string-array>
 
-    <!-- Auth dialog -->
+    <!-- Sign-in / server utilities (the designed account screens land in phase 2) -->
     <string name="auth_title">Sign in</string>
     <string name="auth_full_name">Full name</string>
     <string name="auth_email">Email</string>
@@ -97,21 +115,15 @@
     <string name="auth_sign_out">Sign out</string>
     <string name="auth_cancel">Cancel</string>
     <string name="auth_working">Please wait…</string>
-    <string name="auth_failed">Sign-in failed: %1$s</string>
-
-    <!-- Server dialog -->
+    <string name="auth_signed_in">Signed in</string>
+    <string name="home_signed_in">Signed in as %1$s</string>
+    <string name="home_guest">Not signed in</string>
+    <string name="home_server">Server: %1$s</string>
     <string name="server_title">API server</string>
     <string name="server_hint">Base URL, e.g. http://10.0.2.2:8080</string>
     <string name="server_save">Save</string>
     <string name="server_reset">Reset to default</string>
 
-    <!-- Default API origin. 10.0.2.2 is the emulator's alias for the host
-         loopback, where the Laragon/dev PHP server listens on :8080.
-         Overridable at runtime from the Home screen ("Server: ..."). -->
+    <!-- Default API origin: emulator alias for the host loopback. -->
     <string name="default_base_url" translatable="false">http://10.0.2.2:8080</string>
-
-    <!-- Generic -->
-    <string name="call_999">Call 999</string>
-    <string name="action_ok">OK</string>
-    <string name="error_generic">Something went wrong: %1$s</string>
 </resources>

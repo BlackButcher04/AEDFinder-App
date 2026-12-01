@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- BUILD_PLAN Appendix A: 44dp minimum hit area. -->
+    <!-- Spacing scale from Figma Foundations: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_40">40dp</dimen>
+
+    <!-- Radii: control 12, card 24, sheet 26 -->
+    <dimen name="radius_control">12dp</dimen>
+    <dimen name="radius_card">24dp</dimen>
+    <dimen name="radius_sheet">26dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Controls -->
+    <dimen name="screen_margin">20dp</dimen>
+    <dimen name="control_height">48dp</dimen>
     <dimen name="touch_min">44dp</dimen>
-    <dimen name="radius_card">12dp</dimen>
-    <dimen name="radius_mobile">24dp</dimen>
-    <dimen name="screen_padding">20dp</dimen>
-    <dimen name="gap">12dp</dimen>
-    <dimen name="gap_small">6dp</dimen>
-    <dimen name="sos_height">132dp</dimen>
-    <dimen name="header_text">22sp</dimen>
+    <dimen name="tabbar_height">84dp</dimen>
+    <dimen name="avatar_home">44dp</dimen>
+    <dimen name="avatar_profile">64dp</dimen>
+    <dimen name="badge_dot">6dp</dimen>
 </resources>

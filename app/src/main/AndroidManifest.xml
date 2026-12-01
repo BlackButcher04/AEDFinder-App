@@ -28,7 +28,7 @@
         android:theme="@style/Theme.AEDFinder">
 
         <activity
-            android:name=".HomeActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -37,20 +37,10 @@
         </activity>
 
         <activity
-            android:name=".ConfirmActivity"
-            android:exported="false"
-            android:parentActivityName=".HomeActivity" />
-
-        <activity
-            android:name=".ResultActivity"
+            android:name=".AlertSentActivity"
             android:exported="false"
             android:launchMode="singleTop"
-            android:parentActivityName=".HomeActivity" />
-
-        <activity
-            android:name=".NearbyActivity"
-            android:exported="false"
-            android:parentActivityName=".HomeActivity" />
+            android:parentActivityName=".MainActivity" />
 
     </application>
 

@@ -12,15 +12,41 @@ defibrillator and an alert reference the hospital can see.
 
 ## Screens
 
-| Screen | Class | Purpose |
-|---|---|---|
-| Home / SOS | `HomeActivity` | One large SOS button, nearby list, sign-in, server switch |
-| Confirm | `ConfirmActivity` | Incident type, phone, GPS fix **or** manual campus zone, send with bounded retry |
-| Result | `ResultActivity` | Alert reference, status, nearest AED, call 999, live dispatch polling |
-| Nearby | `NearbyActivity` | UC_03 nearest AEDs and UC_01 keyword search |
+The UI follows the Figma file *AEDFinder Mobile — UX/UI v1*
+(`BdyMEgpaR1xfdNhfYXtl9i`): a five-tab shell ("02 · Screens") and the token
+set on "00 · Foundations".
 
-Screenshots: `docs/screenshots/` (captured on the API 37 emulator against the
-live dev server).
+| Tab / screen | Class | State |
+|---|---|---|
+| Home | `HomeFragment` | Built — greeting, SOS block, search entry, nearest AED card, guide row |
+| Find AED | `FindAedFragment` | Built — search, filters, AED cards; the design's map is a stated placeholder |
+| Emergency | `EmergencyFragment` | Built — type, GPS fix or manual zone, reporter, notes, confirm dialog, bounded retry |
+| Alerts | `AlertsFragment` | Placeholder — needs a server route that lists a reporter's alerts |
+| Profile | `ProfileFragment` | Placeholder body; carries the working sign-in and server-address utilities |
+| Emergency alert sent | `AlertSentActivity` | Built — reference, nearest AED, response progress, CALL 999 |
+
+`MainActivity` hosts the tabs with a `BottomNavigationView` styled from the
+design (84dp bar, 26dp top radius, 11sp labels, 22dp icons).
+
+### Design tokens
+
+Colour, type, spacing and radii come straight from Foundations:
+`brand/navy #17365D`, `primary/600 #2563EB`, `danger/600 #DC2626`,
+`success/700 #047857`, `caution/700 #C2410C`, `ink/900…#94A3B8`,
+`line/200 #E2E8F0`, `surface/50 #F8FAFC`; Inter scale 28/24/20/16/14/12/11;
+spacing 4/8/12/16/20/24/32/40; radii 12 (control) / 24 (card) / 26 (sheet).
+Status badges carry a distinct hue per state **and** the word, because
+Foundations explicitly fixes the earlier prototype where PENDING and IN_USE
+shared one amber.
+
+Two honest deviations, both recorded in code comments: **Inter is not
+bundled** (no font asset ships and this machine is offline), so the platform
+sans-serif is used at the same sizes and weights; and the **map is a
+placeholder**, because the app ships no tile renderer and a decorative map
+would be mistaken for a real one.
+
+Screenshots: `docs/screenshots/v2/` (redesign) and `docs/screenshots/`
+(previous build), captured on the API 37 emulator against the live dev server.
 
 ## Running it
 
@@ -171,7 +197,7 @@ the debug variant.
 |---|---|
 | `gradlew :app:assembleDebug --offline` | APK built, `aapt2 dump badging` confirms `my.uum.aedfinder`, minSdk 24, targetSdk 34 |
 | `gradlew :app:testDebugUnitTest --offline` | 8 tests, 0 failures (`ManualZoneTest`: zone bounds, uniqueness, phone rules; `ServersTest`: base-URL normalisation) |
-| `SosFlowTest` on the API 37 emulator | **OK (1 test)** — Home → Confirm → manual zone → Result, real `POST /api/alerts` |
+| `SosFlowTest` on the API 37 emulator | **OK (1 test)** — Home tab → Emergency tab → manual zone → confirm → Alert sent, real `POST /api/alerts` |
 | Server-side proof | New `EMERGENCY_ALERT` rows with the app's coordinates, `accuracy_m = NULL` for zone reports, `nearest_aed_id` resolved |
 | Deployed server via Cloudflare tunnel | SOS posted from the app returned `ALT-2026-0007`, a row that exists only on the deployed database — so the client is not limited to the local dev server |
 | Sign-in against the deployed API | App signed in as the seeded public user (`public@aedfinder.local`); token stored, session shown on Home |

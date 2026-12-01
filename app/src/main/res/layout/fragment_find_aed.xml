@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_margin"
+    android:paddingTop="@dimen/space_8"
+    android:paddingEnd="@dimen/screen_margin">
+
+    <TextView
+        style="@style/Text.H1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/find_title" />
+
+    <!-- Search field -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_field"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@string/home_search_hint"
+            android:src="@drawable/ic_search"
+            app:tint="@color/ink_400" />
+
+        <EditText
+            android:id="@+id/findSearch"
+            style="@style/Text.Body"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/home_search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/ink_900"
+            android:textColorHint="@color/ink_400"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/findClear"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@string/action_cancel"
+            android:src="@drawable/ic_close"
+            android:visibility="gone"
+            app:tint="@color/ink_400"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Filter chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipNearest"
+                style="@style/Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="@color/primary_600"
+                android:gravity="center"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:text="@string/find_chip_nearest"
+                android:textColor="@color/surface_0" />
+
+            <TextView
+                android:id="@+id/chipAvailable"
+                style="@style/Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="@drawable/bg_chip_outline"
+                android:gravity="center"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:text="@string/find_chip_available"
+                android:textColor="@color/ink_600" />
+
+            <TextView
+                android:id="@+id/chipAll"
+                style="@style/Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="@color/primary_600"
+                android:gravity="center"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:text="@string/find_chip_all"
+                android:textColor="@color/surface_0" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Map placeholder: the design's map needs tiles the app does not ship -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_map">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/find_title"
+                android:src="@drawable/ic_pin"
+                app:tint="@color/ink_500" />
+
+            <TextView
+                style="@style/Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/find_map_note"
+                android:textColor="@color/ink_500" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/findSummary"
+        style="@style/Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        tools:text="3 station(s) · sorted by distance" />
+
+    <ListView
+        android:id="@+id/findList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_8"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:paddingBottom="@dimen/space_16"
+        android:scrollbars="none" />
+</LinearLayout>

@@ -82,7 +82,7 @@
             android:layout_height="@dimen/touch_min"
             android:layout_marginTop="8dp"
             android:text="@string/auth_register"
-            android:textColor="@color/text_strong"
+            android:textColor="@color/ink_900"
             android:textSize="14sp" />
 
         <ProgressBar

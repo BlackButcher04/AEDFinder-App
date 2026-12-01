@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tab_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/tab_home" />
+    <item
+        android:id="@+id/tab_find_aed"
+        android:icon="@drawable/ic_pin"
+        android:title="@string/tab_find_aed" />
+    <item
+        android:id="@+id/tab_emergency"
+        android:icon="@drawable/ic_pulse"
+        android:title="@string/tab_emergency" />
+    <item
+        android:id="@+id/tab_alerts"
+        android:icon="@drawable/ic_bell"
+        android:title="@string/tab_alerts" />
+    <item
+        android:id="@+id/tab_profile"
+        android:icon="@drawable/ic_user"
+        android:title="@string/tab_profile" />
+</menu>

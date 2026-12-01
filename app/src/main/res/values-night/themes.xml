@@ -1,31 +1,28 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!--
 
-      Deliberately identical to values/themes.xml. Android would otherwise
-      apply Theme.MaterialComponents.DayNight's dark palette under night
-      mode, and the hard-coded Appendix A tokens (navy on canvas, slate
-      text) are only contrast-checked against a light surface.
-
-      Declaring the style here keeps the DayNight parent from being used
-      while still satisfying resource resolution for -night devices.
+      The design defines a single light palette (surface/50 canvas, white
+      cards, slate ink). Mirroring it here keeps night mode from applying an
+      unverified dark palette to a light-only design.
     -->
     <style name="Theme.AEDFinder" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/action_blue</item>
-        <item name="colorPrimaryVariant">@color/brand_navy</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/primary_600</item>
+        <item name="colorPrimaryVariant">@color/primary_700</item>
+        <item name="colorOnPrimary">@color/surface_0</item>
 
         <item name="colorSecondary">@color/brand_navy</item>
         <item name="colorSecondaryVariant">@color/brand_navy</item>
-        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/surface_0</item>
 
-        <item name="colorSurface">@color/surface</item>
-        <item name="colorOnSurface">@color/text_strong</item>
-        <item name="colorError">@color/emergency_red</item>
+        <item name="colorSurface">@color/surface_0</item>
+        <item name="colorOnSurface">@color/ink_900</item>
+        <item name="colorError">@color/danger_600</item>
 
-        <item name="android:windowBackground">@color/canvas</item>
-        <item name="android:statusBarColor">@color/brand_navy</item>
-        <item name="android:navigationBarColor">@color/surface</item>
-        <item name="android:textColorPrimary">@color/text_strong</item>
-        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="android:windowBackground">@color/surface_50</item>
+        <item name="android:statusBarColor">@color/surface_50</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface_0</item>
+        <item name="android:textColorPrimary">@color/ink_900</item>
+        <item name="android:textColorSecondary">@color/ink_600</item>
     </style>
 </resources>

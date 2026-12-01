@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_50">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_8"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_32">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/profileAvatar"
+                style="@style/Text.H2"
+                android:layout_width="@dimen/avatar_profile"
+                android:layout_height="@dimen/avatar_profile"
+                android:background="@drawable/bg_avatar"
+                android:gravity="center"
+                android:textColor="@color/primary_700"
+                tools:text="QA" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/profileName"
+                    style="@style/Text.H2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Qasem Abdullah" />
+
+                <TextView
+                    android:id="@+id/profileEmail"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    tools:text="qasem@student.uum.edu.my" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_24"
+            android:text="@string/profile_title"
+            android:textColor="@color/ink_900"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/profile_body"
+            android:textColor="@color/ink_600" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/profileSignIn"
+            style="@style/Widget.AedFinder.Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="@dimen/space_24"
+            tools:text="Sign in" />
+
+        <TextView
+            android:id="@+id/profileServer"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:gravity="center_vertical"
+            android:textColor="@color/primary_700"
+            tools:text="Server: http://10.0.2.2:8080" />
+
+        <TextView
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/profile_body"
+            android:textColor="@color/ink_400"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
