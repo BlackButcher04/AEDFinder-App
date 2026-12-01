@@ -9,9 +9,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
+import my.uum.aedfinder.model.AppConfig;
 import my.uum.aedfinder.ui.Badges;
+import my.uum.aedfinder.ui.TileMapView;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -92,6 +97,37 @@ public final class AedDetailActivity extends AppCompatActivity {
 
         findViewById(R.id.detailMaps).setOnClickListener(v -> openMaps());
         findViewById(R.id.detailCall).setOnClickListener(v -> dialEmergency());
+
+        bindMap(status);
+    }
+
+    private void bindMap(String status) {
+        TileMapView map = findViewById(R.id.detailMap);
+        TextView attribution = findViewById(R.id.detailMapAttribution);
+
+        AppConfig config = AedFinderApp.get(this).config();
+        map.configure(config.mapTileUrl, config.mapZoom);
+        map.setCenter(latitude, longitude);
+
+        int color;
+
+        if (my.uum.aedfinder.model.Aed.STATUS_AVAILABLE.equals(status)) {
+            color = ContextCompat.getColor(this, R.color.success_700);
+        } else if (my.uum.aedfinder.model.Aed.STATUS_IN_USE.equals(status)) {
+            color = ContextCompat.getColor(this, R.color.caution_700);
+        } else {
+            color = ContextCompat.getColor(this, R.color.ink_500);
+        }
+
+        List<TileMapView.Pin> pins = new ArrayList<>();
+        pins.add(new TileMapView.Pin(latitude, longitude, color));
+        map.setPins(pins);
+
+        if (config.mapAttribution.isEmpty()) {
+            attribution.setVisibility(View.GONE);
+        } else {
+            attribution.setText(config.mapAttribution);
+        }
     }
 
     private void openMaps() {

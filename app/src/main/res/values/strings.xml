@@ -11,7 +11,7 @@
     <!-- Home -->
     <string name="home_greeting">Hi, %1$s</string>
     <string name="home_greeting_guest">Hi there</string>
-    <string name="home_location">UUM · %1$s, %2$s</string>
+    <string name="home_location">UUM Â· %1$s, %2$s</string>
     <string name="home_sos_title">In an emergency</string>
     <string name="home_sos_body">Sends your GPS, contact details and nearest AED to the hospital emergency department.</string>
     <string name="home_sos_button">I NEED AN AMBULANCE NOW</string>
@@ -19,7 +19,7 @@
     <string name="home_nearest">Nearest AED</string>
     <string name="home_see_all">See all</string>
     <string name="home_guide">CPR &amp; AED guide</string>
-    <string name="home_loading">Finding nearest AED…</string>
+    <string name="home_loading">Finding nearest AEDâ€¦</string>
     <string name="home_no_aed">No AED on record within range.</string>
 
     <!-- Find AED -->
@@ -27,10 +27,11 @@
     <string name="find_chip_nearest">Nearest first</string>
     <string name="find_chip_available">Available only</string>
     <string name="find_chip_all">All statuses</string>
-    <string name="find_summary">%1$d station(s) · sorted by distance</string>
+    <string name="find_summary">%1$d station(s) Â· sorted by distance</string>
     <string name="find_empty">No AED matches this search.</string>
-    <string name="find_loading">Looking up AEDs…</string>
-    <string name="find_map_note">Map view is not part of this build.</string>
+    <string name="find_loading">Looking up AEDsâ€¦</string>
+    <string name="map_unavailable">Map unavailable</string>
+    <string name="map_needs_connection">Map needs a connection</string>
 
     <!-- Emergency (send alert) -->
     <string name="emg_overline">EMERGENCY</string>
@@ -38,25 +39,25 @@
     <string name="emg_body">Your location goes to the hospital emergency department immediately.</string>
     <string name="emg_type">Emergency type</string>
     <string name="emg_location">Location</string>
-    <string name="emg_locating">Getting your position…</string>
-    <string name="emg_fix">GPS on · ±%1$d m</string>
-    <string name="emg_zone">Manual zone · %1$s</string>
-    <string name="emg_no_fix">No fix yet — pick a zone below</string>
+    <string name="emg_locating">Getting your positionâ€¦</string>
+    <string name="emg_fix">GPS on Â· Â±%1$d m</string>
+    <string name="emg_zone">Manual zone Â· %1$s</string>
+    <string name="emg_no_fix">No fix yet â€” pick a zone below</string>
     <string name="emg_choose_zone">Choose zone</string>
-    <string name="emg_no_fix_meta">Location services are off — choose a zone below, or use your GPS.</string>
+    <string name="emg_no_fix_meta">Location services are off â€” choose a zone below, or use your GPS.</string>
     <string name="emg_use_gps">Use my location</string>
     <string name="emg_current_position">Current position</string>
     <string name="emg_phone_required">A phone number is required for a guest report.</string>
     <string name="emg_reporter_label">Reporter</string>
-    <string name="emg_guest_reporter">Guest — add a phone number below</string>
+    <string name="emg_guest_reporter">Guest â€” add a phone number below</string>
     <string name="emg_notes">Notes for the dispatcher (optional)</string>
     <string name="emg_trigger">TRIGGER EMERGENCY ALERT</string>
     <string name="emg_confirm_title">Send emergency alert?</string>
     <string name="emg_confirm_body">Your GPS, contact details and nearest AED will go to the hospital emergency department immediately.</string>
     <string name="emg_confirm_cancel">Cancel</string>
     <string name="emg_confirm_send">Send alert</string>
-    <string name="emg_sending">Sending…</string>
-    <string name="emg_accuracy_low">GPS accuracy is ±%1$d m, worse than the 100 m limit. Move outdoors, or pick a zone.</string>
+    <string name="emg_sending">Sendingâ€¦</string>
+    <string name="emg_accuracy_low">GPS accuracy is Â±%1$d m, worse than the 100 m limit. Move outdoors, or pick a zone.</string>
     <string name="emg_failed">Could not reach the hospital. Call 999.</string>
 
     <!-- Alert sent -->
@@ -65,7 +66,7 @@
     <string name="sent_progress">Response progress</string>
     <string name="sent_reported">Reported %1$s</string>
     <string name="sent_nearest">Nearest AED</string>
-    <string name="sent_no_aed">No AED within range — your alert was still transmitted immediately.</string>
+    <string name="sent_no_aed">No AED within range â€” your alert was still transmitted immediately.</string>
     <string name="sent_dispatch_none">No ambulance assigned yet.</string>
     <string name="sent_dispatch">Ambulance: %1$s</string>
     <string name="sent_polling">Following this report live.</string>
@@ -80,7 +81,7 @@
     <string name="alerts_body">Alert history and the hospital\'s response timeline need a server endpoint that lists a reporter\'s alerts. The API today only exposes a single alert by id.</string>
     <string name="profile_title">Profile</string>
     <string name="profile_body">Blood type, emergency contact and medical notes are stored on PUBLIC_USER, but the API has no read or update route for them yet.</string>
-    <string name="phase2_note">Planned — API work required</string>
+    <string name="phase2_note">Planned â€” API work required</string>
 
     <!-- Shared -->
     <string name="status_available">AVAILABLE</string>
@@ -115,7 +116,7 @@
     <string name="auth_register_action">Register</string>
     <string name="auth_sign_out">Sign out</string>
     <string name="auth_cancel">Cancel</string>
-    <string name="auth_working">Please wait…</string>
+    <string name="auth_working">Please waitâ€¦</string>
     <string name="auth_signed_in">Signed in</string>
     <string name="home_signed_in">Signed in as %1$s</string>
     <string name="home_guest">Not signed in</string>
@@ -132,7 +133,7 @@
     <string name="welcome_chip_campus">UUM campus</string>
     <string name="welcome_primary">Get started</string>
     <string name="welcome_secondary">Browse AEDs without an account</string>
-    <string name="welcome_footnote">Prototype only · no real emergency call is placed.</string>
+    <string name="welcome_footnote">Prototype only Â· no real emergency call is placed.</string>
     <string name="login_overline">ACCOUNT</string>
     <string name="login_title">Welcome back</string>
     <string name="login_body">Log in to send emergency alerts and follow their response.</string>
@@ -166,7 +167,7 @@
     <string name="cpr_step1_title">Check &amp; call</string>
     <string name="cpr_step1_body">Make sure the area is safe. Check responsiveness and normal breathing. Call 999 and ask someone to bring the AED.</string>
     <string name="cpr_step2_title">Start chest compressions</string>
-    <string name="cpr_step2_body">If unresponsive and not breathing normally, push hard and fast in the centre of the chest, 100–120 per minute, 5–6 cm deep.</string>
+    <string name="cpr_step2_body">If unresponsive and not breathing normally, push hard and fast in the centre of the chest, 100â€“120 per minute, 5â€“6 cm deep.</string>
     <string name="cpr_step3_title">Use the AED</string>
     <string name="cpr_step3_body">Turn it on and follow the voice prompts. Bare and dry the chest, attach pads as illustrated, and do not touch the person during analysis or shock.</string>
     <string name="cpr_step4_title">Keep going</string>
@@ -185,7 +186,7 @@
 
     <!-- Terms and privacy (docs/TERMS_AND_PRIVACY.md v1.0) -->
     <string name="terms_title">Terms &amp; Privacy Policy</string>
-    <string name="terms_version_line">Version %1$s · effective %2$s</string>
+    <string name="terms_version_line">Version %1$s Â· effective %2$s</string>
     <string name="terms_close">Close</string>
     <string name="terms_missing">The policy could not be loaded from this build.</string>
     <string name="terms_accept">I accept the Terms and Privacy Policy</string>
@@ -203,7 +204,7 @@
 
     <!-- Permission denied for good -->
     <string name="perm_blocked_title">Location permission is turned off</string>
-    <string name="perm_blocked_body">Android will not ask again. Turn location on for AEDFinder in Settings, or pick a campus zone instead — the app still works without GPS.</string>
+    <string name="perm_blocked_body">Android will not ask again. Turn location on for AEDFinder in Settings, or pick a campus zone instead â€” the app still works without GPS.</string>
     <string name="perm_open_settings">Open settings</string>
 
     <!-- Default API origin: emulator alias for the host loopback. -->

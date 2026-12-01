@@ -44,11 +44,16 @@ Status badges carry a distinct hue per state **and** the word, because
 Foundations explicitly fixes the earlier prototype where PENDING and IN_USE
 shared one amber.
 
-Two honest deviations, both recorded in code comments: **Inter is not
-bundled** (no font asset ships and this machine is offline), so the platform
-sans-serif is used at the same sizes and weights; and the **map is a
-placeholder**, because the app ships no tile renderer and a decorative map
-would be mistaken for a real one.
+One honest deviation, recorded in a code comment: **Inter is not bundled** (no
+font asset ships and this machine is offline), so the platform sans-serif is
+used at the same sizes and weights.
+
+The map is real: `TileMapView` draws raster tiles from the server's
+`map.tile_url` — the same Esri template the portal's Leaflet map uses — with
+the required attribution rendered beneath it. No map SDK and no Play Services,
+because none of osmdroid/MapLibre/Mapbox is in this machine's offline Gradle
+cache. When tiles cannot be fetched it says so and leaves the distance list
+authoritative; a map is enrichment, never the thing an emergency depends on.
 
 Screenshots: `docs/screenshots/v2/` (redesign) and `docs/screenshots/`
 (previous build), captured on the API 37 emulator against the live dev server.
@@ -127,9 +132,13 @@ These answer the four open questions in `ANDROID_HANDOFF.md` §6.
    seconds apart, then an explicit **Retry** and **Call 999**. A queue that
    replays an hour later would be worse than no queue — the report would be
    stale and the reporter long gone.
-4. **No map in v1.** The list shows the server's `distance_km`, which is the
-   authoritative number. A Leaflet-in-WebView map is a future option, not a
-   dependency of the demo path.
+4. **Map: a hand-rolled tile view, not an SDK.** `TileMapView` projects
+   lat/lng with Web Mercator, fetches tiles from `map.tile_url`, caches a small
+   LRU plus a short-lived disk cache, and draws pins for each AED and the user.
+   Deliberately static — no pan or pinch — because the design shows a fixed map
+   and an emergency screen is a poor place for gestures. Esri's attribution is
+   rendered as the licence requires, and bulk pre-fetching is avoided: that is
+   demo use, not a Play Store licence.
 
 Other decisions worth knowing:
 
@@ -302,8 +311,7 @@ PENDING / 2 ACTIVE / 3 CLOSED.
 
 ## Not done
 
-- Release signing and an R8 release build (debug APK only so far)
-- A map view
+- An R8-shrunk release build (the signed APK is built unshrunk, see above)
 - Persisted offline queue (deliberate, see above)
 - Live dispatch status for guest reports (requires a server change)
 - Landscape-specific layouts and a dark theme

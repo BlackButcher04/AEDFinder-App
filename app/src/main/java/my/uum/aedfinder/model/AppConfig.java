@@ -18,6 +18,7 @@ public final class AppConfig {
 
     private static final int DEFAULT_TIMEOUT_MS = 8000;
     private static final String DEFAULT_EMERGENCY_NUMBER = "999";
+    private static final int DEFAULT_MAP_ZOOM = 16;
 
     public final String appName;
     public final int timeoutMs;
@@ -26,13 +27,24 @@ public final class AppConfig {
     public final double defaultLng;
     public final String publicBaseUrl;
 
+    /** Raster template from {@code map.tile_url}; may be empty. */
+    public final String mapTileUrl;
+
+    /** Attribution the tile licence requires; may be empty. */
+    public final String mapAttribution;
+
+    public final int mapZoom;
+
     private AppConfig(
             String appName,
             int timeoutMs,
             String emergencyNumber,
             double defaultLat,
             double defaultLng,
-            String publicBaseUrl
+            String publicBaseUrl,
+            String mapTileUrl,
+            String mapAttribution,
+            int mapZoom
     ) {
         this.appName = appName;
         this.timeoutMs = timeoutMs;
@@ -40,6 +52,9 @@ public final class AppConfig {
         this.defaultLat = defaultLat;
         this.defaultLng = defaultLng;
         this.publicBaseUrl = publicBaseUrl;
+        this.mapTileUrl = mapTileUrl;
+        this.mapAttribution = mapAttribution;
+        this.mapZoom = mapZoom;
     }
 
     /**
@@ -54,7 +69,10 @@ public final class AppConfig {
                 DEFAULT_EMERGENCY_NUMBER,
                 6.4631d,
                 100.5064d,
-                ""
+                "",
+                "",
+                "",
+                DEFAULT_MAP_ZOOM
         );
     }
 
@@ -74,13 +92,22 @@ public final class AppConfig {
             timeout = fallback.timeoutMs;
         }
 
+        int zoom = config.optInt("map.default_zoom", fallback.mapZoom);
+
+        if (zoom < 2 || zoom > 19) {
+            zoom = fallback.mapZoom;
+        }
+
         return new AppConfig(
                 config.optString("app.name", fallback.appName),
                 timeout,
                 nonEmpty(config.optString("notify.emergency_number", ""), fallback.emergencyNumber),
                 number(config.opt("map.default_lat"), fallback.defaultLat),
                 number(config.opt("map.default_lng"), fallback.defaultLng),
-                config.optString("api.base_url", "")
+                config.optString("api.base_url", ""),
+                config.optString("map.tile_url", ""),
+                config.optString("map.attribution", ""),
+                zoom
         );
     }
 

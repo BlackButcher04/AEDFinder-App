@@ -23,6 +23,7 @@ import my.uum.aedfinder.model.AppConfig;
 import my.uum.aedfinder.net.ApiException;
 import my.uum.aedfinder.ui.AedAdapter;
 import my.uum.aedfinder.ui.Details;
+import my.uum.aedfinder.ui.TileMapView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,6 +57,9 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
     private TextView chipNearest;
     private TextView chipAvailable;
     private TextView chipAll;
+    private TileMapView map;
+    private TextView attribution;
+    private Location currentFix;
 
     private int filter = FILTER_NEAREST;
     private int generation;
@@ -115,6 +119,18 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
                 startActivity(Details.intent(requireContext(), chosen));
             }
         });
+
+        map = view.findViewById(R.id.findMap);
+        attribution = view.findViewById(R.id.findMapAttribution);
+
+        map.configure(config.mapTileUrl, config.mapZoom);
+        map.setCenter(centreLat, centreLng);
+
+        if (config.mapAttribution.isEmpty()) {
+            attribution.setVisibility(View.GONE);
+        } else {
+            attribution.setText(config.mapAttribution);
+        }
 
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
@@ -239,6 +255,11 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
     public void onFix(Location location, boolean fresh) {
         centreLat = location.getLatitude();
         centreLng = location.getLongitude();
+        currentFix = location;
+
+        if (map != null) {
+            map.setCenter(centreLat, centreLng);
+        }
 
         if (getView() != null) {
             getView().findViewById(R.id.findBanner).setVisibility(View.GONE);
@@ -305,6 +326,38 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
         });
     }
 
+    private void bindMapPins(List<Aed> visible) {
+        if (map == null) {
+            return;
+        }
+
+        List<TileMapView.Pin> pins = new ArrayList<>();
+
+        for (Aed aed : visible) {
+            int color;
+
+            if (aed.isAvailable()) {
+                color = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.success_700);
+            } else if (Aed.STATUS_IN_USE.equals(aed.status)) {
+                color = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.caution_700);
+            } else {
+                color = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.ink_500);
+            }
+
+            pins.add(new TileMapView.Pin(aed.latitude, aed.longitude, color));
+        }
+
+        if (currentFix != null) {
+            pins.add(new TileMapView.Pin(
+                    currentFix.getLatitude(),
+                    currentFix.getLongitude(),
+                    androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primary_600)
+            ));
+        }
+
+        map.setPins(pins);
+    }
+
     private void render(List<Aed> results) {
         List<Aed> visible = new ArrayList<>();
         boolean availableOnly = (filter == FILTER_AVAILABLE);
@@ -318,6 +371,8 @@ public final class FindAedFragment extends Fragment implements FixProvider.Liste
         adapter.clear();
         adapter.addAll(visible);
         adapter.notifyDataSetChanged();
+
+        bindMapPins(visible);
 
         if (visible.isEmpty()) {
             summary.setText(R.string.find_empty);
