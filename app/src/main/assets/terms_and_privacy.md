@@ -220,7 +220,7 @@ court that has jurisdiction over you.
 Questions about these Terms, or notices under them, go to:
 
 - **Email:** group06os@uum.com
-- **Entity:** OS Group 06, [ADDRESS]
+- **Entity:** OS Group 06, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman, Malaysia
 
 ---
 
@@ -434,27 +434,23 @@ requires it we will ask for your consent again.
 For any question about this policy, or to exercise a right under section 10:
 
 - **Email:** group06os@uum.com
-- **Entity:** OS Group 06, [ADDRESS]
+- **Entity:** OS Group 06, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman, Malaysia
 
 ---
 
 ## Appendix A - Before you publish
 
-### A1. Fields to fill in
+### A1. Operator details - completed
 
-Every placeholder in this document is listed here. Replace all three before
-publishing, then search the file for `[` to confirm none remain.
+These are the values currently in the document, and where they appear.
 
-| Placeholder | Replace with | Notes |
+| Field | Value | Notes |
 |---|---|---|
-| `OS Group 06` | The registered entity or the project team that operates the App | Must match the developer name on the Play Store listing |
-| `group06os@uum.com` | A monitored support address | This is also the PDPA contact point. It must be read by someone |
-| `[ADDRESS]` | A postal address for the operator | Can be the institution's address |
+| Entity | `OS Group 06` | Must match the developer name on the Play Store listing |
+| Support email | `group06os@uum.com` | Also the PDPA contact point; it must be monitored |
+| Postal address | `Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman, Malaysia` | Appears with the entity in Part 1 s.13 and Part 2 s.13 |
 
-`OS Group 06` and `[ADDRESS]` also appear together, as
-`OS Group 06, [ADDRESS]`, in Part 1 s.13 and Part 2 s.13. Both places must be
-updated.
-
+No placeholders remain in this document.
 ### A2. Open items to settle with your reviewer
 
 These are places where the code and the published policy could drift apart. None

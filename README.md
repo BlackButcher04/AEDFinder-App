@@ -153,6 +153,25 @@ Other decisions worth knowing:
   light surface; `values-night/themes.xml` deliberately mirrors the light theme
   so night mode cannot produce an unverified palette.
 
+## Pre-setting the API URL
+
+The app ships with a default origin and lets the user change it in Profile.
+"Prefixing" the URL is therefore a build-time or runtime choice, not a code
+change:
+
+| Where | What | Effect |
+|---|---|---|
+| `app/src/main/res/values/strings.xml` → `default_base_url` | e.g. `https://your-named-tunnel.example` | What a fresh install uses before anyone edits it. **Requires a rebuild** |
+| Profile → Server | typed at runtime | Overrides the default on that device |
+| `SYSTEM_CONFIG.api.base_url` (portal → Settings → API) | the deployed server's own address | **Informational today**: `/api/bootstrap` serves it, but `Session` does not read it, so the app ignores it |
+
+So after a permanent link exists, either change `default_base_url` and rebuild,
+or implement adoption: `ApiClient.bootstrap()` already fetches the value, so the
+app could take it when the probe succeeds and fall back otherwise. Adoption is
+the right long-term shape — one server-side change then reaches every install —
+but it must refuse the placeholder `https://aedfinder.example`, or a bad value
+locks the app out.
+
 ## Release signing
 
 The release variant is signed with a project keystore. Both the keystore and
@@ -237,13 +256,21 @@ Two things to know when testing this on a device that already ran the app:
   `adb shell pm revoke my.uum.aedfinder android.permission.ACCESS_FINE_LOCATION`
   (and `ACCESS_COARSE_LOCATION`), or Settings → Apps → AEDFinder → Permissions.
 
-**Two things to finish before this is publishable.**
+**One thing to finish before this is publishable.**
 
-1. **One placeholder remains: `[ADDRESS]`** in the operator contact block and
-   Appendix A. Everything else is filled: the operator is **OS Group 06** and
-   the contact address is **group06os@uum.com**. The postal address is a legal
-   identity detail, so it is left for the group to complete in the server
-   repository's document.
+1. **Consent is not recorded server-side.** The policy itself flags this:
+   *"the database has no table storing who accepted which version and when …
+   Adding it is a schema and API change."* Until that lands, acceptance is
+   provable only on the device it was made on. The suggested shape is
+   `PUBLIC_USER.terms_version` + `terms_accepted_at`, written by
+   `POST /api/auth/register` and `/api/auth/login` (or a dedicated
+   `POST /api/profile/consent`), which also gives the portal an auditable
+   record — consistent with the append-only `AUDIT_TRAIL` the rest of the
+   system relies on.
+
+The operator details are complete in the policy: **OS Group 06**,
+**group06os@uum.com**, and Universiti Utara Malaysia, 06010 UUM Sintok, Kedah
+Darul Aman, Malaysia.
 2. **Consent is not recorded server-side.** The policy itself flags this:
    *"the database has no table storing who accepted which version and when …
    Adding it is a schema and API change."* Until that lands, acceptance is
