@@ -4,13 +4,17 @@
     <!-- The client talks to the AEDFinder API over HTTP(S). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- BUILD_PLAN 6: request FINE and COARSE together. Android 12+ will
-         otherwise ignore the fine-location request entirely. -->
+    <!--
+         BUILD_PLAN 6: request FINE and COARSE together. Android 12+ will
+         otherwise ignore the fine-location request entirely.
+    -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-    <!-- The app must install on a device with no GPS at all: the manual
-         zone fallback is the whole point of the A1 flow. -->
+    <!--
+         The app must install on a device with no GPS at all: the manual
+         zone fallback is the whole point of the A1 flow.
+    -->
     <uses-feature
         android:name="android.hardware.location.gps"
         android:required="false" />
@@ -34,50 +38,42 @@
             android:theme="@style/Theme.AEDFinder">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".LoginActivity"
             android:exported="false"
             android:parentActivityName=".OnboardingActivity" />
-
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
             android:parentActivityName=".LoginActivity" />
-
         <activity
             android:name=".AedDetailActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-
         <activity
             android:name=".CprGuideActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-
         <activity
             android:name=".ProfileEditActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-
         <activity
             android:name=".TermsActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-
         <activity
             android:name=".AlertSentActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:parentActivityName=".MainActivity" />
-
     </application>
 
 </manifest>

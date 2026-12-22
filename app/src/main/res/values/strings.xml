@@ -238,5 +238,5 @@
     <string name="perm_open_settings">Open settings</string>
 
     <!-- Default API origin: emulator alias for the host loopback. -->
-    <string name="default_base_url" translatable="false">http://10.0.2.2:8080</string>
+    <string name="default_base_url" translatable="false">https://app.aedfinder.my</string>
 </resources>
